@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+/* Consolidated Component Styles */
+@import "./styles/public-theme.css";
+@import "./components/sections/styles/nav.css";
+@import "./components/sections/styles/hero.css";
+@import "./components/sections/styles/comparision.css";
+@import "./components/sections/styles/philosophy.css";
+@import "./components/sections/styles/pain-points.css";
+@import "./components/sections/styles/process.css";
+@import "./components/sections/styles/cta.css";
+@import "./components/sections/styles/footer.css";
+@import "./components/sections/styles/cursor.css";
+@import "./components/sections/styles/scroll-to-top.css";
+
+/* Minimal Global Reset - No added fonts or global overrides */
+@layer base {
+  html, body {
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: scroll; /* Force vertical scrollbar to prevent UI width jumps */
+  }
+  #root {
+    min-height: 100dvh;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: #0f172a;
+  }
+}
+
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100dvh + 48px);
+}

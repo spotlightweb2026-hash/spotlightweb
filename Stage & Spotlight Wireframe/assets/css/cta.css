@@ -1,0 +1,135 @@
+/* =========================================
+   CTA SECTION: EDITORIAL OVERLAP UI
+   ========================================= */
+
+.cta-section {
+  padding: 160px 0;
+  background-color: #FFFFFF; /* Pure white base requested */
+  position: relative;
+  overflow: visible; /* Crucial for the image to pop out */
+}
+
+/* --- The Main Card --- */
+.cta-master-card {
+  background: #F8F9FA; /* Soft studio grey to make white base pop */
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  border-radius: 48px;
+  display: grid;
+  grid-template-columns: 0.8fr 1.2fr; /* Symmetrical split */
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+  min-height: 500px;
+  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.04);
+}
+
+/* --- The "Outside" Image Logic --- */
+.cta-founder-wrap {
+  position: relative;
+  z-index: 10;
+}
+
+.cta-founder-img {
+  position: absolute;
+  bottom: 0;
+  left: -80px; /* Pulls image out to the left */
+  width: 130%; /* Larger than the container to create overlap */
+  max-width: 550px;
+  filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.15));
+  pointer-events: none;
+  /* Pops out of the TOP as well */
+  margin-top: -100px; 
+   transform: scaleX(-1);
+}
+
+/* Floating Icon near the image */
+.cta-3d-floating-icon {
+  position: absolute;
+  top: -40px;
+  left: 20%;
+  background: var(--color-accent, #FFC300);
+  color: #000;
+  width: 60px;
+  height: 60px;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  box-shadow: 0 15px 30px rgba(255, 195, 0, 0.3);
+}
+
+/* --- The Text Side --- */
+.cta-text-side {
+  padding: 80px 80px 80px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cta-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(36px, 4.5vw, 56px);
+  line-height: 1.1;
+  color: var(--text-dark);
+  margin-bottom: 24px;
+}
+
+.cta-body {
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.7;
+  color: var(--text-body);
+  margin-bottom: 40px;
+}
+
+.cta-h3 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  margin-bottom: 30px;
+}
+
+/* --- High-Impact 3D Button --- */
+.btn-yellow-3d {
+  background: var(--color-accent, #FFC300);
+  color: #000;
+  padding: 22px 40px;
+  border-radius: 16px;
+  text-decoration: none;
+  font-family: var(--font-body);
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 15px;
+  box-shadow: 0 12px 0 #D1A000; /* Physical 3D thickness */
+  transition: all 0.2s ease;
+}
+
+.btn-yellow-3d:hover {
+  transform: translateY(4px);
+  box-shadow: 0 8px 0 #D1A000;
+}
+
+.btn-yellow-3d:active {
+  transform: translateY(12px);
+  box-shadow: 0 0 0 #D1A000;
+}
+
+.cta-microcopy {
+  margin-top: 18px;
+  font-size: 12px;
+  color: #888;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Mobile Fix: Stack and remove extreme overlap */
+@media (max-width: 1024px) {
+  .cta-master-card { grid-template-columns: 1fr; margin-top: 100px; }
+  .cta-founder-img { position: relative; left: 0; width: 100%; margin-top: -120px; }
+  .cta-text-side { padding: 40px 30px; text-align: center; align-items: center; }
+}

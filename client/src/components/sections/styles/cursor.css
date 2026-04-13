@@ -1,0 +1,57 @@
+/* =========================================
+   CUSTOM SPOTLIGHT CURSOR
+   ========================================= */
+
+.public-page {
+  cursor: none !important;
+}
+
+/* The sharp inner point */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--color-accent, #FFC300);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none; /* Crucial: clicks must pass through it */
+  z-index: 10000;
+  transition: transform 0.1s ease-out;
+}
+
+/* The lagging spotlight ring */
+.cursor-outline {
+  width: 40px;
+  height: 40px;
+  border: 1.5px solid var(--color-accent, #FFC300);
+  border-radius: 50%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 9999;
+  /* Blend mode creates that "Invert" effect over text */
+  mix-blend-mode: difference;
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* --- Interactive States --- */
+
+/* When hovering over links or buttons */
+.cursor-active {
+  width: 80px;
+  height: 80px;
+  background-color: rgba(255, 195, 0, 0.15);
+  border-color: transparent;
+}
+
+/* Hide cursor on mobile/touch */
+@media (max-width: 1024px) {
+  .cursor-dot, .cursor-outline {
+    display: none;
+  }
+  html, body {
+    cursor: auto !important;
+  }
+}

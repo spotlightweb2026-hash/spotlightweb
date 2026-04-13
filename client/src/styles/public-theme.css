@@ -1,0 +1,164 @@
+/* =========================================
+   PUBLIC THEME - SCOPED STYLES
+   ========================================= */
+
+.public-page {
+  /* --- Core Brand Colors --- */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F9FA;
+  --color-primary: #1A46B8;
+  --color-primary-hover: #12348A;
+  --color-primary-light: rgba(26, 70, 184, 0.08);
+  --color-accent: #FFC300;
+  /* --text-dark: #0A0A0A; */
+  --text-dim: #4A4A4A;
+  --text-light: #FFFFFF;
+  
+  /* --- Typography Stacks --- */
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-marker: 'Caveat', cursive;
+  
+  /* --- Modern Geometry --- */
+  --container-max: 1240px;
+  --radius-pill: 999px;
+  --radius-card: 40px; 
+  --radius-sm: 12px;
+  
+  /* --- Physics & Motion --- */
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6);
+  --shadow-3d: 0 20px 48px rgba(0, 0, 0, 0.1);
+  --shadow-float: 0 12px 32px rgba(26, 70, 184, 0.12);
+
+  /* Apply scope-base reset */
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+.public-page h1, 
+.public-page h2, 
+.public-page h3, 
+.public-page h4 {
+  font-family: var(--font-display);
+  /* color: var(--text-dark); */
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* --- SCOPED UTILITIES --- */
+.public-page .container {
+    max-width: var(--container-max);
+    margin: 0 auto;
+    padding: 0 5%;
+}
+
+.public-page .pill { border-radius: var(--radius-pill) !important; }
+.public-page .card-rounded { border-radius: var(--radius-card); }
+
+.public-page .text-highlight, 
+.public-page .text-cursive {
+  font-family: var(--font-marker) !important;
+  color: var(--color-primary);
+  font-size: 1.2em;
+  font-weight: 700;
+  display: inline-block;
+  transform: rotate(-2deg);
+  line-height: 1;
+  background: linear-gradient(120deg, rgba(255, 195, 0, 0.25) 0%, rgba(255, 195, 0, 0.25) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.3em;
+  background-position: 0 85%;
+}
+
+.public-page .accent-glow {
+    text-shadow: 0 0 20px rgba(255, 195, 0, 0.4);
+}
+
+.public-page .float-3d {
+  animation: floatPlayful 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+
+
+@keyframes floatPlayful {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(8deg); }
+}
+
+/* Selection Scoped */
+.public-page ::selection {
+  background-color: var(--color-primary);
+  color: white;
+}
+.animate-in-fade {
+  animation: fadeInBase 0.8s ease-out forwards;
+}
+
+@keyframes fadeInBase {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Elements animated by GSAP must stay hidden until GSAP starts */
+.gsap-reveal, 
+.gsap-fade, 
+.gsap-img,
+.gsap-pain-up,
+.gsap-pain-card,
+.gsap-left,
+.gsap-right,
+.map-annotation  {
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+/* --- SKELETON LOADING --- */
+.skeleton {
+  background-color: #f1f5f9;
+  position: relative;
+  overflow: hidden;
+  border-radius: 4px;
+}
+
+.skeleton::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.2) 20%,
+    rgba(255, 255, 255, 0.5) 60%,
+    rgba(255, 255, 255, 0)
+  );
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-dark {
+  background-color: #1e293b;
+}
+
+.skeleton-dark::after {
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(255, 255, 255, 0.05) 20%,
+    rgba(255, 255, 255, 0.1) 60%,
+    rgba(255, 255, 255, 0)
+  );
+}

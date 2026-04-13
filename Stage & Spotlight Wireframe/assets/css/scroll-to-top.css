@@ -1,0 +1,111 @@
+/* =========================================
+   THE ELEVATOR (QUIRKY SCROLL TO TOP)
+   ========================================= */
+
+.stage-elevator {
+  position: fixed;
+  bottom: 40px;
+  right: 40px;
+  width: 44px;
+  height: 130px; /* Tall, unusual shape */
+  border-radius: 30px;
+  background-color: rgba(10, 10, 10, 0.7); /* Dark frosted glass */
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  cursor: pointer;
+  z-index: 9999;
+  padding: 5px; /* Creates the track gap */
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  
+  /* Hidden by default */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(30px);
+}
+
+.stage-elevator.is-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+/* Hover Elasticity */
+.stage-elevator:hover {
+  border-color: var(--color-accent, #FFC300);
+  box-shadow: 0 16px 40px rgba(255, 195, 0, 0.15);
+  height: 140px; /* Physically stretches the track on hover */
+}
+
+/* --- The Physical Track --- */
+.elevator-track {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 20px;
+  background-color: rgba(0, 0, 0, 0.6);
+  box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.8); /* Creates depth */
+}
+
+/* --- The Golden Car --- */
+.elevator-car {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background-color: var(--color-accent, #FFC300);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(255, 195, 0, 0.4);
+  will-change: transform;
+  /* JS handles the translateY sliding */
+}
+
+.elevator-arrow {
+  color: var(--text-dark, #0A0A0A);
+  width: 18px;
+  height: 18px;
+  stroke-width: 3px;
+  transition: transform 0.3s ease;
+}
+
+.stage-elevator:hover .elevator-arrow {
+  transform: translateY(-2px); /* Nudges up to invite a click */
+}
+
+/* --- Quirky Hover Label --- */
+.elevator-label {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%) translateY(10px);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.15em;
+  color: var(--color-accent, #FFC300);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.stage-elevator:hover .elevator-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* --- Mobile Adjustments --- */
+@media (max-width: 768px) {
+  .stage-elevator {
+    bottom: 24px;
+    right: 24px;
+    height: 100px; /* Shorter on mobile */
+  }
+  .stage-elevator:hover { height: 100px; } /* Disable stretch on mobile */
+}

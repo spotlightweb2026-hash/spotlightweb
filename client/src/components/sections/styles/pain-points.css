@@ -1,0 +1,171 @@
+/* =========================================
+   SECTION 4: PAIN POINTS (BLUEPRINT EDITION)
+   ========================================= */
+
+.pain-section {
+  padding: 140px 0;
+  background-color: #FFFFFF; /* White base as requested */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 1. The Blending Blueprint Grid Overlay */
+.blueprint-grid-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  /* Creates a subtle 40px architectural grid */
+  background-image: 
+    linear-gradient(rgba(26, 70, 184, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(26, 70, 184, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  /* Blends the grid into the white background at the edges */
+  mask-image: radial-gradient(circle at center, black 30%, transparent 80%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* --- Centered Header --- */
+.pain-section .section-header {
+  text-align: center;
+  margin-bottom: 90px;
+  position: relative;
+  z-index: 5;
+}
+
+/* --- 2-Column Grid Layout --- */
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 32px;
+  max-width: 1140px;
+  margin: 0 auto 80px auto;
+  position: relative;
+  z-index: 5;
+}
+
+/* --- Symmetrical Pain Cards (Glassmorphism) --- */
+.pain-card {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px); /* Modern frosted glass effect over the grid */
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  padding: 50px;
+  border-radius: var(--radius-card, 32px); /* Curvy elite corners */
+  transition: var(--transition-bounce, all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.pain-card:hover {
+  transform: translateY(-10px);
+  background: #FFFFFF;
+  box-shadow: 0 30px 60px rgba(26, 70, 184, 0.08); /* Soft Royal Blue shadow */
+  border-color: rgba(26, 70, 184, 0.15);
+}
+
+.pain-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+/* --- Icon Visuals --- */
+.pain-icon-visual {
+  width: 52px;
+  height: 52px;
+  background: rgba(211, 47, 47, 0.06); /* Soft alert red */
+  color: #D32F2F;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition-smooth, all 0.3s ease);
+}
+
+.pain-card:hover .pain-icon-visual {
+  background: var(--color-accent, #FFC300); /* Swaps to Sunflower Yellow */
+  color: var(--text-dark, #0A0A0A);
+  transform: rotate(-10deg) scale(1.1);
+}
+
+/* --- Typography --- */
+.pain-h3 {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  margin-bottom: 16px;
+  color: var(--text-dark);
+}
+
+.pain-body {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-body);
+  line-height: 1.7;
+}
+
+/* --- Anti-Group Banner (The Royal Blue Anchor) --- */
+.anti-group-banner {
+  max-width: 1140px;
+  margin: 0 auto;
+  background: var(--color-primary, #1A46B8); /* Royal Blue */
+  padding: 50px;
+  border-radius: var(--radius-card, 32px);
+  position: relative;
+  z-index: 5;
+  box-shadow: 0 20px 50px rgba(26, 70, 184, 0.25);
+}
+
+.banner-inner {
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+.banner-icon-box {
+  width: 76px;
+  height: 76px;
+  background: #FFFFFF;
+  border-radius: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  font-size: 30px;
+  flex-shrink: 0;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.banner-h4 {
+  font-family: var(--font-display);
+  font-size: 24px;
+  color:white;
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+  font-weight: 700;
+}
+
+.banner-body {
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+/* --- Responsive Layout --- */
+@media (max-width: 992px) {
+  .pain-grid { grid-template-columns: 1fr; gap: 24px; }
+  .banner-inner { flex-direction: column; text-align: center; gap: 30px; }
+  .banner-icon-box { margin: 0 auto; }
+}
+
+@media (max-width: 768px) {
+  .pain-section { padding: 60px 0; }
+  .pain-section .section-header { margin-bottom: 40px; }
+  .pain-card { padding: 30px 20px; }
+  .pain-card-header { margin-bottom: 20px; flex-direction: column; align-items: flex-start; gap: 16px; }
+  .pain-h3 { font-size: 18px; }
+  .anti-group-banner { padding: 30px 20px; }
+  .banner-h4 { font-size: 20px; }
+}

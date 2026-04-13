@@ -1,0 +1,281 @@
+/* =========================================
+   GLOBAL FOOTER (ARCHITECTURAL / MODERN)
+   ========================================= */
+
+.elite-footer {
+  background-color: var(--color-primary, #1A46B8); /* Deep Royal Blue */
+  color: #FFFFFF;
+  border-radius: 48px 48px 0 0; /* Modern card-like footer */
+  padding-top: 100px;
+  position: relative;
+  overflow: hidden;
+  margin-top: -48px; /* Pulls it up slightly over the white section above it */
+  z-index: 10;
+}
+
+.footer-inner {
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- Top Section: 60/40 Split --- */
+.footer-top-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 80px;
+  padding-bottom: 80px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15); /* Architectural fine line */
+}
+
+/* Left: Brand & Hook */
+.footer-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--color-accent, #FFC300);
+  background-color: rgba(255, 195, 0, 0.1);
+  padding: 8px 16px;
+  margin-bottom: 32px;
+}
+
+.footer-eyebrow i { width: 14px; height: 14px; }
+
+.footer-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 4.5vw, 64px);
+  line-height: 1.1;
+  color: #FFFFFF;
+  margin-bottom: 48px;
+  letter-spacing: -0.02em;
+}
+
+/* Massive Email Link */
+.huge-mail-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-body);
+  font-size: clamp(20px, 2vw, 32px);
+  font-weight: 500;
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: all 0.4s ease;
+  position: relative;
+}
+
+.huge-mail-link::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background-color: rgba(255, 255, 255, 0.2);
+  transition: background-color 0.4s ease;
+}
+
+.mail-icon-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.1);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.huge-mail-link:hover {
+  color: var(--color-accent);
+}
+
+.huge-mail-link:hover::after {
+  background-color: var(--color-accent);
+}
+
+.huge-mail-link:hover .mail-icon-wrap {
+  background-color: var(--color-accent);
+  color: var(--text-dark, #0A0A0A);
+  transform: scale(1.1) rotate(45deg); /* Dynamic pop */
+}
+
+/* Right: Links Grid */
+.footer-links-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.footer-nav-title {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.4);
+  margin-bottom: 24px;
+}
+
+.footer-nav-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.footer-nav-list a {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-nav-list i {
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  color: var(--color-accent);
+}
+
+/* The elegant slide-in arrow on hover */
+.footer-nav-list a:hover {
+  color: var(--color-accent);
+  transform: translateX(8px);
+}
+
+.footer-nav-list a:hover i {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* --- Middle Section: Socials & Legal --- */
+.footer-middle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 40px 0;
+}
+
+.social-pills {
+  display: flex;
+  gap: 12px;
+}
+
+.social-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #FFFFFF;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 10px 20px;
+  border-radius: var(--radius-pill);
+  text-decoration: none;
+  transition: all 0.3s ease;
+  border: 1px solid transparent;
+}
+
+.social-pill i { width: 16px; height: 16px; }
+
+.social-pill:hover {
+  background-color: transparent;
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.legal-text {
+  display: flex;
+  gap: 24px;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.legal-text a {
+  color: rgba(255, 255, 255, 0.5);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+
+.legal-text a:hover {
+  color: #FFFFFF;
+}
+
+/* --- Bottom Section: Massive Edge-to-Edge Typography --- */
+.footer-massive {
+  font-family: var(--font-display);
+  font-size: 14.5vw; /* Scales perfectly with viewport width */
+  font-weight: 800;
+  line-height: 0.75; /* Cuts off the bottom slightly for a modern grounded look */
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.04); /* Very subtle watermark effect */
+  letter-spacing: -0.04em;
+  user-select: none;
+  pointer-events: none;
+  padding-top: 40px;
+}
+
+/* =========================================
+   MOBILE RESPONSIVENESS
+   ========================================= */
+@media (max-width: 1024px) {
+  .footer-top-grid {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+  
+  .footer-links-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .elite-footer {
+    border-radius: 32px 32px 0 0;
+    padding-top: 80px;
+  }
+  
+  .huge-mail-link {
+    font-size: 18px;
+    gap: 8px;
+  }
+  
+  .mail-icon-wrap {
+    width: 32px;
+    height: 32px;
+  }
+  
+  .footer-links-grid {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+  
+  .footer-middle {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 32px;
+  }
+  
+  .social-pills {
+    flex-wrap: wrap;
+  }
+  
+  .footer-massive {
+    font-size: 18vw; /* Slightly larger scale on mobile */
+  }
+}
+
+

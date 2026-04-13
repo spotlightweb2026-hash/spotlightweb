@@ -1,0 +1,260 @@
+/* =========================================
+   SECTION 2: PERSONA MAP (REFINED ALIGNMENT)
+   ========================================= */
+
+.comparison-section {
+  padding: 100px 0;
+  /* Add a subtle radial gradient to fill "blank" space without adding clutter */
+  background: radial-gradient(circle at center, rgba(26, 70, 184, 0.03) 0%, var(--bg-primary) 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* SEO Header Refinement */
+.section-header {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto 60px auto;
+  position: relative;
+}
+
+.section-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(34px, 4.5vw, 52px); /* Increased size for authority */
+  color: var(--text-dark);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+/* --- The Tightened 3-Column Frame --- */
+.comp-persona-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.1fr 1fr; /* Tightened center weight to pull text closer */
+  gap: 20px; /* Reduced gap to eliminate "scattering" */
+  align-items: center;
+  max-width: 1240px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.traits-col {
+  display: flex;
+  flex-direction: column;
+  gap: 45px; /* Reduced from 70px to make the list feel cohesive */
+}
+
+/* FIX: Alignment for the radiating effect */
+.left-traits { text-align: right; }
+.right-traits { text-align: left; }
+
+/* --- Trait Cards: Corrected Icon Placement --- */
+.trait-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  transition: transform 0.4s var(--transition-bounce);
+}
+
+/* Left side must be row-reverse so icons hug the center image */
+.left-traits .trait-card { flex-direction: row-reverse; } 
+.right-traits .trait-card { flex-direction: row; }
+
+.trait-info h4 {
+  font-family: var(--font-display);
+  font-size: 20px; /* Increased for hierarchy */
+  margin-bottom: 6px;
+  color: var(--text-dark);
+}
+
+.trait-info p {
+  font-family: var(--font-body);
+  font-size: 16px;
+  color: var(--text-body);
+  line-height: 1.4;
+}
+
+/* --- High-End Icon Visuals --- */
+.trait-visual {
+  position: relative;
+  width: 64px; /* Slightly larger for better visual weight */
+  height: 64px;
+  background: #FFF;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  flex-shrink: 0;
+  border: 1px solid rgba(0,0,0,0.03);
+}
+
+.main-icon { width: 28px; height: 28px; color: var(--color-primary); }
+
+.status-dot {
+  position: absolute;
+  top: -8px;
+  right: -8px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  border: 3px solid #FFF;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+.bad-x { background: #FF4D4D; color: white; }
+.good-check { background: var(--color-accent); color: var(--text-dark); }
+
+/* --- Central Persona Hub: No More Blankness --- */
+.persona-center-hub {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  z-index: 5;
+}
+
+/* Visual Glow acts as a "Stage" for the portrait */
+.visual-glow {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 120%;
+  height: 120%;
+  background: radial-gradient(circle, rgba(255, 195, 0, 0.15) 0%, transparent 70%);
+  z-index: -1;
+}
+
+.persona-img {
+  width: 100%;
+  max-width: 480px;
+  filter: drop-shadow(0 40px 80px rgba(0,0,0,0.18));
+  transform: perspective(1000px) rotateY(-5deg);
+  transition: var(--transition-bounce);
+}
+
+.persona-center-hub:hover .persona-img {
+  transform: perspective(1000px) rotateY(0deg) scale(1.03);
+}
+
+/* Floating VS Pill */
+.vs-pill-float {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 70px;
+  height: 70px;
+  background: var(--color-primary);
+  color: #FFF;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-display);
+  font-weight: 800;
+  z-index: 10;
+  border: 6px solid #FFF;
+  box-shadow: 0 15px 40px rgba(26, 70, 184, 0.25);
+}
+
+/* Annotations (Caveat) - Positioned closer to traits */
+.marker-annotation {
+  font-family: 'Caveat', cursive !important;
+  font-size: 1.4em;
+  color: var(--color-primary);
+  margin-top: 15px;
+  opacity: 0.9;
+  letter-spacing: 0.02em;
+}
+
+/* Mobile Fix: Clean stack for mobile browsing */
+@media (max-width: 1024px) {
+  .comp-persona-grid { 
+    grid-template-columns: 1fr; 
+    gap: 60px; 
+    max-width: 500px;
+  }
+  .trait-card { flex-direction: column !important; text-align: center; }
+  .persona-center-hub { order: -1; margin-bottom: 20px; }
+  .left-traits, .right-traits { text-align: center; }
+  .visual-glow { width: 100%; height: 100%; }
+}
+
+/* --- Recommended Smart Chip --- */
+.recommended-tag {
+  /* Branding: Sunflower Yellow */
+  background-color: var(--color-accent) !important;
+  color: var(--text-dark) !important;
+  
+  /* Typography: Tight & Professional */
+  padding: 8px 20px !important;
+  font-family: var(--font-body);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  
+  /* Layout: Remove unnecessary gaps */
+  width: fit-content;
+  margin-bottom: 12px !important; /* Tightens the space before the first trait */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  
+  /* 3D Depth & Interaction */
+  box-shadow: 0 8px 20px rgba(255, 195, 0, 0.35); /* Premium yellow glow */
+  z-index: 15;
+  transition: var(--transition-bounce);
+}
+
+/* Hover Effect: Visual Feedback */
+.recommended-tag:hover {
+  transform: translateY(-5px) scale(1.05);
+  box-shadow: 0 12px 25px rgba(255, 195, 0, 0.45);
+}
+
+/* Ensure the right column aligns the tag correctly */
+.right-traits {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Aligns the chip and content to the left of the column */
+}
+
+/* =========================================
+   MINIMAL FLOATING ICON CSS
+   ========================================= */
+
+/* Base style for the 3D Accent Icons */
+.emoji-3d {
+  position: absolute;
+  color: var(--color-accent) !important; /* Forces Sunflower Yellow consistency */
+  font-size: 28px; /* Balanced size for high-end look */
+  z-index: 10;
+  
+  /* Modern Glow Effect to fill "blankness" */
+  filter: drop-shadow(0 0 12px rgba(255, 195, 0, 0.45));
+  opacity: 0.9;
+  
+  /* Ensure existing GSAP or hover animations don't conflict */
+  pointer-events: none; 
+}
+
+/* Specific Positions for the Comparison Section Map */
+.pos-a {
+  top: 15%; /* Anchored to top-right of the visual container */
+  right: -25px;
+}
+
+.pos-b {
+  bottom: 25%; /* Anchored to bottom-left of the visual container */
+  left: -35px;
+}
+
+/* Reset any default italic style from the <i> tag */
+i.emoji-3d {
+  font-style: normal;
+}

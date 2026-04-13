@@ -1,0 +1,143 @@
+/* =========================================
+   GLOBAL CSS & DESIGN TOKENS (PLAYFUL ELITE SYSTEM)
+   ========================================= */
+
+/* Imports: Syne (Headings), Poppins (Body), Caveat (Playful Marker) */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Caveat:wght@600;700&family=Syne:wght@700;800&display=swap');
+
+:root {
+  /* --- Core Brand Colors --- */
+  --bg-primary: #FFFFFF;
+  --bg-secondary: #F8F9FA;
+  --color-primary: #1A46B8; /* Royal Blue */
+  --color-primary-hover: #12348A;
+  --color-primary-light: rgba(26, 70, 184, 0.08);
+  --color-accent: #FFC300; /* Sunflower Yellow */
+  
+  /* --- Typography Stacks --- */
+  --font-display: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+  --font-marker: 'Caveat', cursive; /* Modern, Playful Handwriting */
+  
+  /* --- Modern Geometry --- */
+  --container-max: 1240px;
+  --radius-pill: 999px;
+  --radius-card: 40px; /* Big, curvy modern corners */
+  --radius-sm: 12px;
+
+  
+  /* --- Physics & Motion --- */
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-bounce: all 0.6s cubic-bezier(0.68, -0.6, 0.32, 1.6); /* For 3D pop/bouncy effects */
+  --shadow-3d: 0 20px 48px rgba(0, 0, 0, 0.1);
+  --shadow-float: 0 12px 32px rgba(26, 70, 184, 0.12);
+}
+
+/* --- Base Reset --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-dark, #0A0A0A);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  cursor: none; /* Crucial for your custom spotlight cursor */
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  color: #0A0A0A;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+/* --- GLOBAL BUTTON RESET --- */
+.pill { 
+  border-radius: 999px !important; 
+}
+
+/* Base button properties to ensure it always takes the layout */
+.btn-primary {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 36px !important;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none !important;
+  transition: var(--transition-bounce);
+  cursor: pointer;
+  border: none;
+  white-space: nowrap;
+}
+
+/* --- Creative Utility Classes --- */
+.pill { border-radius: var(--radius-pill); }
+.card-rounded { border-radius: var(--radius-card); }
+
+/* Playful "Marker" Highlight Utility */
+.text-highlight, .text-cursive {
+  font-family: var(--font-marker) !important;
+  color: var(--color-primary);
+  font-size: 1.3em;
+  font-weight: 700;
+  display: inline-block;
+  transform: rotate(-2deg); /* Organic tilt */
+  line-height: 1;
+  /* Subtitle highlighter effect */
+  background: linear-gradient(120deg, rgba(255, 195, 0, 0.25) 0%, rgba(255, 195, 0, 0.25) 100%);
+  background-repeat: no-repeat;
+  background-size: 100% 0.3em;
+  background-position: 0 85%;
+}
+
+/* 3D Floating Interaction Logic */
+.float-3d {
+  animation: floatPlayful 4s ease-in-out infinite;
+  will-change: transform;
+}
+
+@keyframes floatPlayful {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(8deg); } /* Bouncier motion */
+}
+
+/* --- Interactive Elements --- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px 36px;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 15px;
+  border-radius: var(--radius-pill);
+  transition: var(--transition-bounce);
+  border: none;
+  cursor: none;
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  box-shadow: 0 10px 20px rgba(26, 70, 184, 0.2);
+}
+
+.btn-primary:hover {
+  transform: scale(1.05) translateY(-5px) rotate(1deg);
+  box-shadow: 0 20px 40px rgba(26, 70, 184, 0.3);
+}
+
+/* Hand-drawn SVG Arrow Helper */
+.hero-sketch-arrow {
+  stroke: var(--color-accent);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+}

@@ -1,0 +1,151 @@
+
+
+
+.container { max-width: 1240px; margin: 0 auto; padding: 0 5%; }
+
+
+/* Three.js Canvas Container */
+#webgl-canvas {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  z-index: 0;
+  pointer-events: none;
+}
+.content-wrapper { position: relative; z-index: 10; }
+
+/* =========================================
+   PILL NAVIGATION & DROPDOWN (FIXED)
+   ========================================= */
+.pill-nav-wrapper {
+  position: fixed; 
+  top: 0; /* FIX: Removed the 24px gap at the top */
+  left: 0;
+  width: 100%; 
+  z-index: 1000;
+  display: flex; 
+  justify-content: center;
+  padding: 24px 0; /* Keeps the pill visually floating */
+  
+  /* FIX: Frosted glass background masks the scrolling text perfectly */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+  
+  pointer-events: auto; 
+}
+
+.pill-nav {
+  background-color: var(--color-primary);
+  color: var(--text-light);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 32px;
+  height: 64px;
+  width: 90%; 
+  max-width: 1200px; /* Restored to your original wide size */
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+  border-radius: var(--radius-pill);
+  /* GSAP will handle the initial opacity/transform */
+}
+
+.nav-left, .nav-right { display: flex; align-items: center; gap: 36px; }
+.nav-right { justify-content: flex-end; }
+
+.nav-link { 
+  font-family: var(--font-body); 
+  font-size: 14px; 
+  color: rgba(255,255,255,0.8); 
+  text-decoration: none; 
+  transition: color 0.3s; 
+  padding: 10px 0; /* Expanded hit area for easier clicking */
+}
+.nav-link:hover { color: var(--color-accent); }
+
+.nav-center {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--font-display); font-size: 18px; font-weight: 700;
+  white-space: nowrap;
+}
+
+.nav-logo{
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--bg-primary);
+    text-decoration: none   !important;
+}
+
+.nav-star { color: var(--color-accent); font-size: 16px; }
+
+/* =========================================
+   SERVICES DROPDOWN MENU
+   ========================================= */
+.nav-dropdown {
+  position: relative;
+  display: inline-block;
+}
+
+.dropdown-arrow {
+  font-size: 10px;
+  margin-left: 4px;
+  vertical-align: middle;
+}
+
+.dropdown-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 16px;
+  background-color: var(--bg-primary); /* Crisp white dropdown */
+  border-radius: 16px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.12);
+  padding: 12px 0;
+  min-width: 260px; /* Wide enough for "Bureaucrats & Diplomats" */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 1001;
+  border: 1px solid rgba(0,0,0,0.06);
+}
+
+/* Triangle Pointer for Dropdown */
+.dropdown-menu::before {
+  content: '';
+  position: absolute;
+  top: -6px;
+  left: 24px;
+  width: 12px;
+  height: 12px;
+  background-color: var(--bg-primary);
+  transform: rotate(45deg);
+  border-top: 1px solid rgba(0,0,0,0.06);
+  border-left: 1px solid rgba(0,0,0,0.06);
+}
+
+.dropdown-menu a {
+  display: block;
+  color: var(--text-dark);
+  padding: 12px 24px;
+  font-family: var(--font-body);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.dropdown-menu a:hover {
+  background-color: var(--bg-secondary);
+  color: var(--color-primary);
+  padding-left: 30px; /* Elegant indent animation on hover */
+}
+
+/* Trigger Dropdown on Hover */
+.nav-dropdown:hover .dropdown-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
