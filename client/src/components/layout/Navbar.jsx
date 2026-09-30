@@ -7,6 +7,15 @@ const Navbar = () => {
   const [services, setServices] = useState([]);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isServicesOpen, setIsServicesOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   useEffect(() => {
     const loadServices = async () => {
@@ -21,7 +30,9 @@ const Navbar = () => {
   }, []);
 
   return (
-    <nav className={`pill-nav-wrapper ${isMobileMenuOpen ? 'menu-open' : ''}`}>
+    <nav className={`pill-nav-wrapper ${isScrolled ? 'scrolled' : ''} ${isMobileMenuOpen ? 'menu-open' : ''}`}>
+      {/* Top Frosted Blur Curtain to smoothly hide passing content */}
+      <div className="nav-blur-curtain" />
       <div className="pill-nav container">
         {/* Desktop Navigation */}
         <div className="nav-left desktop-only">
@@ -55,6 +66,7 @@ const Navbar = () => {
         
         <div className="nav-right desktop-only">
           <Link to="/#process" className="nav-link">Process</Link>
+          <Link to="/blog" className="nav-link">Journal</Link>
           <Link to="/#apply" className="nav-link">Apply</Link>
         </div>
 
@@ -95,6 +107,10 @@ const Navbar = () => {
             
             <Link to="/#process" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
               Process <span className="link-arrow">›</span>
+            </Link>
+            
+            <Link to="/blog" className="mobile-nav-link" onClick={() => setIsMobileMenuOpen(false)}>
+              Journal <span className="link-arrow">›</span>
             </Link>
 
             <div className={`mobile-dropdown ${isServicesOpen ? 'open' : ''}`}>

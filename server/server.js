@@ -6,6 +6,7 @@ import connectDB from './src/config/db.js';
 import errorHandler from './src/middlewares/errorHandler.js';
 import authRoutes from './src/routes/authRoutes.js';
 import serviceRoutes from './src/routes/serviceRoutes.js';
+import blogRoutes from './src/routes/blogRoutes.js';
 
 console.log('--- DIAGNOSTIC START ---');
 console.log('authRoutes:', typeof authRoutes);
@@ -29,6 +30,7 @@ const start = async () => {
     console.log('Registering routes...');
     app.use('/api/admin', authRoutes);
     app.use('/api/services', serviceRoutes);
+    app.use('/api/blogs', blogRoutes);
 
     app.get('/api/health', (req, res) => {
       res.status(200).json({ success: true, message: '✅ Stage & Spotlight API is running.' });

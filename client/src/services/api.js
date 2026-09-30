@@ -45,4 +45,15 @@ export const adminSeedServices = () => API.post('/services/admin/seed');
 export const adminUploadImage = (formData) =>
   API.post('/services/admin/upload', formData, { headers: { 'Content-Type': 'multipart/form-data' } });
 
+// --- BLOG SERVICES ---
+// Public
+export const fetchAllBlogs = () => API.get('/blogs');
+export const fetchBlogBySlug = (slug) => API.get(`/blogs/${slug}`);
+
+// Admin
+export const adminFetchAllBlogs = () => API.get('/blogs/admin/all');
+export const adminCreateBlog = (data) => API.post('/blogs/admin', data);
+export const adminUpdateBlog = (id, data) => API.put(`/blogs/admin/${id}`, data);
+export const adminDeleteBlog = (id) => API.delete(`/blogs/admin/${id}`);
+
 export default API;

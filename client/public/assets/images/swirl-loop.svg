@@ -1,0 +1,28 @@
+<svg width="140" height="90" viewBox="0 0 140 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dotted Matrix at Top (7 cols x 2 rows) -->
+  <g opacity="0.35" fill="#124ce3">
+    <circle cx="10" cy="8" r="1.8" />
+    <circle cx="22" cy="8" r="1.8" />
+    <circle cx="34" cy="8" r="1.8" />
+    <circle cx="46" cy="8" r="1.8" />
+    <circle cx="58" cy="8" r="1.8" />
+    <circle cx="70" cy="8" r="1.8" />
+    <circle cx="82" cy="8" r="1.8" />
+    <circle cx="10" cy="18" r="1.8" />
+    <circle cx="22" cy="18" r="1.8" />
+    <circle cx="34" cy="18" r="1.8" />
+    <circle cx="46" cy="18" r="1.8" />
+    <circle cx="58" cy="18" r="1.8" />
+    <circle cx="70" cy="18" r="1.8" />
+    <circle cx="82" cy="18" r="1.8" />
+  </g>
+
+  <!-- Upward Sweeping Loop Line matching Reference Image 2 -->
+  <path 
+    d="M 14 84 C 28 72, 46 54, 48 40 C 50 26, 32 28, 32 46 C 32 58, 48 64, 75 50 C 95 38, 115 22, 130 12" 
+    stroke="#124ce3" 
+    stroke-width="2.6" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+  />
+</svg>

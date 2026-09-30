@@ -20,9 +20,40 @@
   justify-content: center;
   padding: 24px 0;
   pointer-events: none; /* Allow clicks through to content if not on elements */
+  transition: padding 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.pill-nav-wrapper.scrolled {
+  padding: 12px 0;
+}
+
+/* Frosted blur backdrop curtain to smoothly fade passing content behind navbar */
+.nav-blur-curtain {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 92px;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.96) 0%,
+    rgba(255, 255, 255, 0.85) 55%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  pointer-events: none !important;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  z-index: 1000;
+}
+
+.pill-nav-wrapper.scrolled .nav-blur-curtain {
+  opacity: 1;
 }
 
 .pill-nav-wrapper * { pointer-events: auto; }
+.pill-nav-wrapper .nav-blur-curtain { pointer-events: none; }
 
 /* Hide background pill when menu is open */
 .pill-nav-wrapper.menu-open .pill-nav {
@@ -298,6 +329,16 @@
   .desktop-only { display: none; }
   .mobile-toggle { display: flex; }
   
+  .pill-nav-wrapper {
+    padding: 16px 0;
+  }
+  .pill-nav-wrapper.scrolled {
+    padding: 8px 0;
+  }
+  .nav-blur-curtain {
+    height: 76px;
+  }
+
   .pill-nav {
     padding: 0 24px;
     height: 60px;

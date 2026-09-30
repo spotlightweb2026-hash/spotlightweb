@@ -1,0 +1,16 @@
+<svg width="130" height="95" viewBox="0 0 130 95" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Dotted Loop Path matching Reference Image 3 -->
+  <path 
+    d="M 122 14 C 110 26, 96 42, 82 54 C 70 64, 52 66, 52 50 C 52 35, 68 34, 68 46 C 68 56, 54 62, 42 70 C 34 75, 26 80, 22 83" 
+    stroke="#124ce3" 
+    stroke-width="2.6" 
+    stroke-dasharray="5 4.5" 
+    stroke-linecap="round" 
+    stroke-linejoin="round"
+  />
+  <!-- Filled Arrowhead Tip pointing down-left -->
+  <polygon 
+    points="14,88 27,84 21,72" 
+    fill="#124ce3" 
+  />
+</svg>
