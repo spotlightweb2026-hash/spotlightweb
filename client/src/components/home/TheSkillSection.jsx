@@ -55,19 +55,29 @@ const TheSkillSection = () => {
                     />
                   ))}
                 </div>
-              </div>
-
-              {/* 2. Speaker Cutout Image - 3D Pop-Out (Head extends above card, pants touch bottom) */}
-              <div className="absolute inset-x-0 -bottom-8 sm:-bottom-15 top-10 flex items-end justify-center pointer-events-none z-10">
-                <motion.img 
-                  initial={{ scale: 1, opacity: 0, y: 20 }}
-                  whileInView={{ scale: 1.14, opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                  src="/assets/images/home-the-skill.png" 
-                  alt="Ravisha Agrawal - The #1 Skill" 
-                  className="w-full h-full object-contain object-bottom origin-bottom scale-[1.14] drop-shadow-[0_20px_35px_rgba(0,0,0,0.55)] pointer-events-none"
-                />
+                {/* 2. Speaker GIF Video - Full height inside blue card */}
+                <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-10">
+                  <motion.div 
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+                    className="w-auto h-full flex items-end justify-center"
+                  >
+                    <video 
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="auto"
+                      className="h-full w-auto object-contain object-bottom pointer-events-none"
+                      style={{ mixBlendMode: 'multiply' }}
+                    >
+                      <source src="/assets/video/skil.mp4" type="video/mp4" />
+                      <source src="/assets/images/video/skil.mp4" type="video/mp4" />
+                    </video>
+                  </motion.div>
+                </div>
               </div>
 
               {/* Floating Testimonial Quote Badge (Bottom Left) */}

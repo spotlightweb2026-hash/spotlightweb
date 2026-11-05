@@ -7,6 +7,7 @@ const HowIShowUpSection = () => {
       id: 'practical',
       title: 'Practical',
       icon: '/assets/images/practical-icon.png',
+      image: '/assets/images/Show Up/Practical.png',
       description: 'No textbook theory. No fluff. Just real frameworks you can use the moment you walk out of the room.',
       doodleType: 'arrow'
     },
@@ -14,6 +15,7 @@ const HowIShowUpSection = () => {
       id: 'passionate',
       title: 'Passionate',
       icon: '/assets/images/passionate-icon.png',
+      image: '/assets/images/Show Up/Passionate.png',
       description: 'I bring energy, warmth, and a whole lot of heart into every session because learning should feel exciting, not exhausting.',
       doodleType: 'heart'
     },
@@ -21,6 +23,7 @@ const HowIShowUpSection = () => {
       id: 'proven',
       title: 'Proven',
       icon: '/assets/images/proven-icon.png',
+      image: '/assets/images/Show Up/Proven.png',
       description: "It works. I've helped professionals, entrepreneurs, and everyday people across India step into their most confident, compelling selves.",
       doodleType: 'arrow'
     }
@@ -111,17 +114,17 @@ const HowIShowUpSection = () => {
               viewport={{ once: true }}
               transition={{ duration: 0.7, delay: idx * 0.15 }}
               whileHover={{ y: -6 }}
-              className="bg-white rounded-3xl p-5 sm:p-6 lg:p-6 pb-4 sm:pb-4 shadow-[0_10px_32px_rgba(0,0,0,0.06)] border border-slate-100 hover:border-[#124ce3]/20 hover:shadow-[0_20px_40px_rgba(18,76,227,0.12)] transition-all duration-300 relative overflow-hidden flex flex-col justify-between min-h-[310px] sm:min-h-[330px] lg:min-h-[340px]"
+              className="bg-white rounded-3xl p-5 sm:p-5 lg:p-6 shadow-[0_10px_32px_rgba(0,0,0,0.06)] border border-slate-100 hover:border-[#124ce3]/25 hover:shadow-[0_20px_40px_rgba(18,76,227,0.12)] transition-all duration-300 relative overflow-hidden flex flex-row items-stretch justify-between min-h-[320px] sm:min-h-[340px] group gap-3.5 sm:gap-4"
             >
               
-              {/* Content Area (Left ~54%) */}
-              <div className="w-[56%] sm:w-[54%] flex flex-col justify-between h-full z-10 relative">
+              {/* Content Area (Left Side) */}
+              <div className="flex-1 flex flex-col justify-between h-full z-10 relative pr-1">
                 <div>
                   {/* Circular Icon with Subtle Floating Animation */}
                   <motion.div
                     animate={{ y: [-2, 2, -2] }}
                     transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut', delay: idx * 0.4 }}
-                    className="w-13 h-13 sm:w-15 sm:h-15 mb-3 relative drop-shadow-[0_6px_16px_rgba(18,76,227,0.2)]"
+                    className="w-12 h-12 sm:w-14 sm:h-14 mb-3 relative drop-shadow-[0_6px_16px_rgba(18,76,227,0.2)]"
                   >
                     <img 
                       src={card.icon} 
@@ -162,10 +165,10 @@ const HowIShowUpSection = () => {
                 </div>
 
                 {/* Bottom Doodle Accent */}
-                <div className="mt-3 sm:mt-4">
+                <div className="mt-3">
                   {card.doodleType === 'heart' ? (
                     /* Yellow Sketchy Heart Doodle */
-                    <svg width="38" height="34" viewBox="0 0 42 38" fill="none">
+                    <svg width="36" height="32" viewBox="0 0 42 38" fill="none">
                       <path 
                         d="M21 34 C 10 24, 2 16, 4 8 C 6 2, 14 2, 21 9 C 28 2, 36 2, 38 8 C 40 16, 32 24, 21 34 Z" 
                         stroke="#FFB800" 
@@ -182,7 +185,7 @@ const HowIShowUpSection = () => {
                     </svg>
                   ) : (
                     /* Yellow Hand-Drawn Arrow Doodle */
-                    <svg width="44" height="28" viewBox="0 0 48 32" fill="none">
+                    <svg width="40" height="26" viewBox="0 0 48 32" fill="none">
                       <path 
                         d="M6 10 C 14 24, 28 28, 42 22" 
                         stroke="#FFB800" 
@@ -201,16 +204,15 @@ const HowIShowUpSection = () => {
                 </div>
               </div>
 
-              {/* Soft Blue Watercolor Wash Backdrop behind Ravisha */}
-              <div className="absolute right-1 top-6 w-[54%] h-[75%] bg-gradient-to-bl from-blue-200/45 via-sky-100/40 to-transparent rounded-full blur-xl pointer-events-none z-0" />
-
-              {/* Right Cutout Portrait of Ravisha (Standing Smiling in White Patterned Blouse) */}
-              <div className="absolute right-0 bottom-0 w-[53%] sm:w-[50%] h-[92%] flex items-end justify-end pointer-events-none z-10">
-                <img 
-                  src="/assets/images/ravisha-show-up.png" 
-                  alt="Raviesha Agarwal" 
-                  className="w-full h-auto max-h-[270px] sm:max-h-[290px] lg:max-h-[300px] object-contain object-bottom select-none block"
-                />
+              {/* Right Side: Clean Premium Framed Photo Card */}
+              <div className="w-[43%] sm:w-[42%] flex-shrink-0 self-stretch relative z-10 flex items-center">
+                <div className="w-full h-full min-h-[220px] rounded-2xl overflow-hidden shadow-md shadow-slate-200/70 border border-slate-100 bg-slate-50 relative group-hover:shadow-lg transition-all duration-300">
+                  <img 
+                    src={card.image} 
+                    alt={card.title} 
+                    className="w-full h-full object-cover object-top select-none transition-transform duration-500 group-hover:scale-105"
+                  />
+                </div>
               </div>
 
             </motion.div>

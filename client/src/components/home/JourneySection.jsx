@@ -258,7 +258,7 @@ const JourneySection = () => {
             {/* Right: Image */}
             <div className="relative min-h-[220px] sm:min-h-[280px] overflow-hidden order-1 sm:order-2">
               <img 
-                src="/assets/images/journey-3.jpg" 
+                src="/assets/images/The Journey/School director.jpg" 
                 alt="Phase 03 - The School Director" 
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
               />
@@ -326,7 +326,7 @@ const JourneySection = () => {
             {/* Left: Image */}
             <div className="relative min-h-[220px] sm:min-h-[280px] overflow-hidden">
               <img 
-                src="/assets/images/journey-5.jpg" 
+                src="/assets/images/The Journey/Coach is born.jpg" 
                 alt="Phase 05 - The Coach Is Born" 
                 className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
               />
@@ -424,7 +424,7 @@ const JourneySection = () => {
             {/* Right: TEDx Image with Yellow Handwriting Callout */}
             <div className="relative min-h-[220px] sm:min-h-[280px] overflow-hidden order-1 sm:order-2">
               <img 
-                src="/assets/images/journey-6.jpg" 
+                src="/assets/images/The Journey/The stage.jpg" 
                 alt="Phase 06 - The Stage TEDx" 
                 className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
               />
