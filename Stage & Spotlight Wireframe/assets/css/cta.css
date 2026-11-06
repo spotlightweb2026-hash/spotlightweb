@@ -47,7 +47,7 @@
 .cta-3d-floating-icon {
   position: absolute;
   top: -40px;
-  left: 20%;
+  left: -20px;
   background: var(--color-accent, #FFC300);
   color: #000;
   width: 60px;

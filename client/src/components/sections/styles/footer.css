@@ -135,8 +135,13 @@
   gap: 8px;
   font-family: var(--font-body);
   font-size: 16px;
-  color: rgba(255, 255, 255, 0.8);
+  color: var(--color-accent, #FFC300);
   text-decoration: none;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.footer-nav-list a svg {
+  color: inherit;
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -146,12 +151,12 @@
   opacity: 0;
   transform: translateX(-10px);
   transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  color: var(--color-accent);
+  color: #FFFFFF;
 }
 
 /* The elegant slide-in arrow on hover */
 .footer-nav-list a:hover {
-  color: var(--color-accent);
+  color: #FFFFFF;
   transform: translateX(8px);
 }
 

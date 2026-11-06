@@ -11,10 +11,10 @@ const FOUNDER_DATA = {
     eyebrowText: 'Invitation Only · Series A & B Founders',
     eyebrowIcon: 'sparkles',
     headlineHtml: `<div class="line-wrap"><span class="gsap-text">"Your Series A Isn't</span></div><div class="line-wrap"><span class="gsap-text">Won in the Slides.</span></div><div class="line-wrap"><span class="gsap-text text-highlight">It's Won in the Q&A."</span></div>`,
-    bodyHtml: `A great product opens the door. But the founder's vision? <span class="text-cursive">That's what writes the check.</span> Build the high-stakes communication skills that scale companies.`,
+    bodyHtml: `You built the product. You raised the team. <span class="text-cursive">You have everything except the room.</span>`,
     btnText: 'Apply Now',
     statusChipText: '7 spots · Confidential',
-    portraitUrl: '/assets/images/hero.svg',
+    portraitUrl: '/assets/images/foundersimg/founder.png',
     floatingIcons: ['sparkles', 'mic-2', 'award'],
   },
 
@@ -28,11 +28,11 @@ const FOUNDER_DATA = {
     rightTraits: [
       { icon: 'dna', title: 'Built for your DNA', body: `frameworks built around your unique <span class="text-cursive">"Founder DNA."</span>` },
       { icon: 'map', title: 'Focused roadmap', body: `<span class="text-cursive">"Deep-dive"</span> sessions focused solely on your Roadmap.` },
-      { icon: 'target', title: 'Investor Q&A Drills', body: `iterative drills on handling <span class="text-cursive">"Aggressive Investor" Q&A.</span>` },
+      { icon: 'target', title: 'Investor Q/A Drills', body: `<span class="text-cursive">Selling your vision.</span> Understanding and applying deep psychology of selling your vision in your conversations.` },
     ],
     leftAnnotation: 'Too much generic noise...',
     rightAnnotation: 'Built just for you!',
-    centerImgUrl: '/assets/images/hero.svg',
+    centerImgUrl: '/assets/images/foundersimg/Demo Day.png',
     floatingCenterIcons: ['rocket', 'award'],
   },
 
@@ -42,7 +42,7 @@ const FOUNDER_DATA = {
     cards: [
       { num: '01', icon: 'hexagon', portraitUrl: '/assets/images/steve.svg', title: 'The Origin Myth', body: `Turning your "Why" into a competitive advantage. The moment your company was made inevitable — before the first line of code.`, tag: 'Narrative Architecture' },
       { num: '02', icon: 'layers', portraitUrl: '/assets/images/sara.svg', title: 'The Data Story Bridge', body: 'Making cold numbers feel like a warm invitation to growth. Every metric becomes confirmation of a thesis they already half-believe.', tag: 'Evidence Choreography' },
-      { num: '03', icon: 'triangle', portraitUrl: '/assets/images/elon.svg', title: 'The Visionary Landing', body: `Closing with a statement that makes passing on you feel like a mistake. They don't say yes to you — they say yes to themselves.`, tag: 'Decision Architecture' },
+      { num: '03', icon: 'triangle', portraitUrl: '/assets/images/elon.svg', title: 'The Visionary Landing', body: `You know exactly where you are going but the room is still not sure they believe you?`, tag: 'Decision Architecture' },
     ],
   },
 
@@ -75,7 +75,7 @@ const FOUNDER_DATA = {
   },
 
   cta: {
-    portraitUrl: '/assets/images/hero.svg',
+    portraitUrl: '/assets/images/foundersimg/Picture.png',
     badge: '7 SPOTS REMAINING FOR Q2',
     titleHtml: `"Picture This <span class="text-highlight">Moment.</span>"`,
     body: `The lead investor leans back and asks the <span class="text-cursive">"impossible"</span> question. While other founders would stammer, you smile — because we've rehearsed this exact pivot 20 times.`,

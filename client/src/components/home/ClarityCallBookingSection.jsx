@@ -34,14 +34,14 @@ const ClarityCallBookingSection = () => {
             <div>
               {/* Card Header Title */}
               <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-snug">
-                In a free 1:1 Clarity Call <br />
-                with{' '}
+                Want to get on a <br className="hidden sm:block" />
+                clarity call with{' '}
                 <span className="relative inline-block origin-bottom-left -rotate-[1deg]">
                   <span
                     className="text-[#124ce3] font-bold text-3xl sm:text-4xl relative z-10"
                     style={{ fontFamily: "'Caveat', cursive" }}
                   >
-                    Ravisha
+                    Ravisha?
                   </span>
                   {/* Yellow curved highlighter underline stroke */}
                   <svg
@@ -57,7 +57,6 @@ const ClarityCallBookingSection = () => {
                     />
                   </svg>
                 </span>
-                , you will discover:
               </h3>
 
               {/* 3 Feature Items with Dashed Separators */}
@@ -367,31 +366,31 @@ const ClarityCallBookingSection = () => {
           </div>
 
           {/* Title Row with Blue Lines & Golden Sparks */}
-          <div className="flex items-center justify-center gap-2.5 sm:gap-3.5 mb-4 sm:mb-5 select-none">
+          <div className="flex items-center justify-center gap-1.5 sm:gap-3.5 mb-3 sm:mb-5 select-none px-2">
             {/* Left Blue Line */}
-            <div className="w-10 sm:w-14 h-0.5 bg-[#0047FF] rounded-full" />
+            <div className="w-6 sm:w-14 h-0.5 bg-[#0047FF] rounded-full shrink-0" />
             
             {/* Left 3 Golden Sparks */}
-            <svg width="20" height="16" viewBox="0 0 28 24" fill="none">
+            <svg width="18" height="14" viewBox="0 0 28 24" fill="none" className="shrink-0">
               <path d="M14 2L14 8" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
               <path d="M4 8L9 11.5" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
               <path d="M24 8L19 11.5" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
 
             {/* Title Text */}
-            <h4 className="text-xs sm:text-sm md:text-base font-black tracking-widest uppercase text-slate-900 font-sans">
+            <h4 className="text-[11px] sm:text-sm md:text-base font-black tracking-wider sm:tracking-widest uppercase text-slate-900 font-sans whitespace-nowrap">
               LET'S GROW TOGETHER
             </h4>
 
             {/* Right 3 Golden Sparks */}
-            <svg width="20" height="16" viewBox="0 0 28 24" fill="none">
+            <svg width="18" height="14" viewBox="0 0 28 24" fill="none" className="shrink-0">
               <path d="M14 2L14 8" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
               <path d="M4 8L9 11.5" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
               <path d="M24 8L19 11.5" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
             </svg>
 
             {/* Right Blue Line */}
-            <div className="w-10 sm:w-14 h-0.5 bg-[#0047FF] rounded-full" />
+            <div className="w-6 sm:w-14 h-0.5 bg-[#0047FF] rounded-full shrink-0" />
           </div>
 
           {/* Social Platforms 3-Column Box */}
@@ -400,29 +399,34 @@ const ClarityCallBookingSection = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="bg-white rounded-xl sm:rounded-2xl p-4 sm:p-5 lg:p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)]"
+            className="bg-white rounded-xl sm:rounded-2xl p-2 sm:p-5 lg:p-6 border border-slate-100 shadow-[0_4px_25px_rgba(0,0,0,0.03)]"
           >
-            <div className="grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-slate-100 gap-4 md:gap-0">
+            <div className="grid grid-cols-3 divide-x divide-slate-100 items-center">
               
               {/* 1. YouTube */}
-              <div className="flex flex-col items-center text-center px-3 py-1 md:py-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#FF0000] flex items-center justify-center text-white shadow-xs flex-shrink-0">
-                    <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24">
+              <a 
+                href="https://www.youtube.com/@RavishaAgarwalPublicSpeaker"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center text-center px-1 sm:px-3 py-1 sm:py-0 group cursor-pointer hover:opacity-90 transition-opacity"
+              >
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2.5">
+                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-[#FF0000] flex items-center justify-center text-white shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                    <svg className="w-3.5 h-3.5 sm:w-5 sm:h-5 fill-white" viewBox="0 0 24 24">
                       <path d="M21.58 7.19a2.7 2.7 0 0 0-1.9-1.9C18 5 12 5 12 5s-6 0-7.68.29a2.7 2.7 0 0 0-1.9 1.9C2.13 8.87 2.13 12 2.13 12s0 3.13.29 4.81a2.7 2.7 0 0 0 1.9 1.9C6 19 12 19 12 19s6 0 7.68-.29a2.7 2.7 0 0 0 1.9-1.9c.29-1.68.29-4.81.29-4.81s0-3.13-.29-4.81zM10 15V9l5.2 3-5.2 3z" />
                     </svg>
                   </div>
-                  <span className="text-xl sm:text-2xl font-black text-slate-900">
-                    10K+
+                  <span className="text-xs sm:text-xl lg:text-2xl font-black text-slate-900 group-hover:text-[#FF0000] transition-colors">
+                    32.4K+
                   </span>
                 </div>
-                <div className="mt-1.5 relative inline-block">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800">
-                    Subscribe on YouTube
+                <div className="mt-1 sm:mt-1.5 relative inline-block text-center">
+                  <span className="text-[10px] sm:text-xs md:text-sm font-semibold text-slate-800 whitespace-nowrap">
+                    <span className="hidden sm:inline">Subscribe on </span>YouTube
                   </span>
                   {/* Red curved underline */}
                   <svg
-                    className="absolute -bottom-1 left-0 w-full h-1.5 overflow-visible pointer-events-none"
+                    className="absolute -bottom-1 left-0 w-full h-1 sm:h-1.5 overflow-visible pointer-events-none"
                     viewBox="0 0 120 6"
                     fill="none"
                   >
@@ -434,27 +438,32 @@ const ClarityCallBookingSection = () => {
                     />
                   </svg>
                 </div>
-              </div>
+              </a>
 
               {/* 2. Instagram */}
-              <div className="flex flex-col items-center text-center px-3 pt-4 md:pt-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#FF7A00] via-[#FF0169] to-[#D300C5] flex items-center justify-center text-white shadow-xs flex-shrink-0">
-                    <svg className="w-5 h-5 fill-white" viewBox="0 0 24 24">
+              <a
+                href="https://www.instagram.com/ravishaagarwal5/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex flex-col items-center text-center px-1 sm:px-3 py-1 sm:py-0 group cursor-pointer hover:opacity-90 transition-opacity"
+              >
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2.5">
+                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-gradient-to-tr from-[#FF7A00] via-[#FF0169] to-[#D300C5] flex items-center justify-center text-white shadow-xs shrink-0 group-hover:scale-105 transition-transform">
+                    <svg className="w-3.5 h-3.5 sm:w-5 sm:h-5 fill-white" viewBox="0 0 24 24">
                       <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z" />
                     </svg>
                   </div>
-                  <span className="text-xl sm:text-2xl font-black text-slate-900">
-                    10K+
+                  <span className="text-xs sm:text-xl lg:text-2xl font-black text-slate-900 group-hover:text-[#E1306C] transition-colors">
+                    102K+
                   </span>
                 </div>
-                <div className="mt-1.5 relative inline-block">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800">
-                    Follow on Instagram
+                <div className="mt-1 sm:mt-1.5 relative inline-block text-center">
+                  <span className="text-[10px] sm:text-xs md:text-sm font-semibold text-slate-800 whitespace-nowrap">
+                    <span className="hidden sm:inline">Follow on </span>Instagram
                   </span>
                   {/* Pink/Magenta curved underline */}
                   <svg
-                    className="absolute -bottom-1 left-0 w-full h-1.5 overflow-visible pointer-events-none"
+                    className="absolute -bottom-1 left-0 w-full h-1 sm:h-1.5 overflow-visible pointer-events-none"
                     viewBox="0 0 120 6"
                     fill="none"
                   >
@@ -466,25 +475,25 @@ const ClarityCallBookingSection = () => {
                     />
                   </svg>
                 </div>
-              </div>
+              </a>
 
               {/* 3. LinkedIn */}
-              <div className="flex flex-col items-center text-center px-3 pt-4 md:pt-0">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#0A66C2] flex items-center justify-center text-white shadow-xs flex-shrink-0 font-bold text-lg">
+              <div className="flex flex-col items-center text-center px-1 sm:px-3 py-1 sm:py-0">
+                <div className="flex items-center justify-center gap-1.5 sm:gap-2.5">
+                  <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full bg-[#0A66C2] flex items-center justify-center text-white shadow-xs shrink-0 font-bold text-xs sm:text-lg">
                     in
                   </div>
-                  <span className="text-xl sm:text-2xl font-black text-slate-900">
-                    10K+
+                  <span className="text-xs sm:text-xl lg:text-2xl font-black text-slate-900">
+                    42.5K+
                   </span>
                 </div>
-                <div className="mt-1.5 relative inline-block">
-                  <span className="text-xs sm:text-sm font-semibold text-slate-800">
-                    Follow on LinkedIn
+                <div className="mt-1 sm:mt-1.5 relative inline-block text-center">
+                  <span className="text-[10px] sm:text-xs md:text-sm font-semibold text-slate-800 whitespace-nowrap">
+                    <span className="hidden sm:inline">Follow on </span>LinkedIn
                   </span>
                   {/* Blue curved underline */}
                   <svg
-                    className="absolute -bottom-1 left-0 w-full h-1.5 overflow-visible pointer-events-none"
+                    className="absolute -bottom-1 left-0 w-full h-1 sm:h-1.5 overflow-visible pointer-events-none"
                     viewBox="0 0 120 6"
                     fill="none"
                   >

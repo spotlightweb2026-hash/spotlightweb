@@ -1,5 +1,5 @@
 import React from 'react';
-import { Mail, ArrowUpRight, ArrowRight, Linkedin, Twitter, Youtube, Mic } from 'lucide-react';
+import { Mail, ArrowUpRight, ArrowRight, Linkedin, Youtube, Instagram, Facebook, Mic } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const Footer = () => {
@@ -52,9 +52,10 @@ const Footer = () => {
 
         <div className="footer-middle">
           <div className="social-pills">
-            <a href="#" className="social-pill"><Linkedin size={16} /> LinkedIn</a>
-            <a href="#" className="social-pill"><Twitter size={16} /> Twitter</a>
-            <a href="#" className="social-pill"><Youtube size={16} /> YouTube</a>
+            <a href="https://www.facebook.com/profile.php?id=100094082757424" target="_blank" rel="noopener noreferrer" className="social-pill"><Facebook size={16} /> Facebook</a>
+            <a href="https://www.instagram.com/ravishaagarwal5/" target="_blank" rel="noopener noreferrer" className="social-pill"><Instagram size={16} /> Instagram</a>
+            <a href="https://www.youtube.com/@RavishaAgarwalPublicSpeaker" target="_blank" rel="noopener noreferrer" className="social-pill"><Youtube size={16} /> YouTube</a>
+            <a href="https://www.linkedin.com/in/ravishaagarwal-public-speaking-coach/" target="_blank" rel="noopener noreferrer" className="social-pill"><Linkedin size={16} /> LinkedIn</a>
           </div>
           
           <div className="legal-text">

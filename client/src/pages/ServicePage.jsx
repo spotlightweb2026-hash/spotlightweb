@@ -47,12 +47,12 @@ const ServicePage = () => {
           </div>
         ) : (
           <div key={slug} className="animate-in-fade flex flex-col flex-1">
-            <HeroSection data={service.hero} />
-            <ComparisonSection data={service.comparison} />
-            <PhilosophySection data={service.philosophy} />
+            <HeroSection data={service.hero} slug={slug} />
+            <ComparisonSection data={service.comparison} slug={slug} />
+            <PhilosophySection data={service.philosophy} slug={slug} />
             <PainPointsSection data={service.painPoints} />
             <AuthoritySection data={service.authority} />
-            <CTASection data={service.cta} />
+            <CTASection data={service.cta} slug={slug} />
             
             <Footer />
           </div>

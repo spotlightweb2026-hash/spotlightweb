@@ -238,6 +238,7 @@
 .rounded-portrait {
   width: 100%;
   border-radius: var(--radius-card);
+  background-color: #FFFFFF;
   box-shadow: 0 40px 80px rgba(0, 0, 0, 0.12);
   transform: rotateY(-8deg); /* Modern 3D Tilt */
   transition: var(--transition-bounce);

@@ -6,8 +6,18 @@ import * as LucideIcons from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PhilosophySection = ({ data }) => {
+const PhilosophySection = ({ data, slug }) => {
   const sectionRef = useRef(null);
+
+  const getCardBody = (card) => {
+    if (
+      card.title?.toLowerCase()?.includes('visionary landing') ||
+      (card.num === '03' && (slug === 'founders' || data?.titleHtml?.toLowerCase()?.includes('steve jobs') || (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'))))
+    ) {
+      return "You know exactly where you are going but the room is still not sure they believe you?";
+    }
+    return card.body;
+  };
 
   const renderIcon = (iconName, props = {}) => {
     const normalizedName = iconName
@@ -55,7 +65,7 @@ const PhilosophySection = ({ data }) => {
                 </div>
                 
                 <h3 className="phil-h3">{card.title}</h3>
-                <p className="phil-body">{card.body}</p>
+                <p className="phil-body">{getCardBody(card)}</p>
                 
                 <div className="phil-tag pill">{card.tag}</div>
               </div>

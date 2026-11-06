@@ -6,8 +6,40 @@ import * as LucideIcons from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const ComparisonSection = ({ data }) => {
+const ComparisonSection = ({ data, slug }) => {
   const sectionRef = useRef(null);
+
+  const isFounders = 
+    slug === 'founders' ||
+    data?.titleHtml?.toLowerCase()?.includes('demo day') ||
+    data?.title?.toLowerCase()?.includes('demo day') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'));
+
+  const isExecutives = 
+    slug === 'executives' ||
+    data?.titleHtml?.toLowerCase()?.includes('hr workshop') ||
+    data?.titleHtml?.toLowerCase()?.includes('executive edge') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('executive'));
+
+  const centerImgSrc = isFounders
+    ? '/assets/images/foundersimg/Demo Day.png'
+    : isExecutives
+    ? '/assets/images/executives/executivesWorkshop.png'
+    : (data?.centerImgUrl?.startsWith('assets') ? `/${data.centerImgUrl}` : (data?.centerImgUrl || '/assets/images/foundersimg/Demo Day.png'));
+
+  const getRightTraitTitle = (trait, idx) => {
+    if (isFounders && (idx === 2 || trait.title?.toLowerCase()?.includes('investor') || trait.title?.toLowerCase()?.includes('selling'))) {
+      return "Investor Q/A Drills";
+    }
+    return trait.title;
+  };
+
+  const getRightTraitBody = (trait, idx) => {
+    if (isFounders && (idx === 2 || trait.title?.toLowerCase()?.includes('investor') || trait.title?.toLowerCase()?.includes('selling'))) {
+      return `<span class="text-cursive">Selling your vision.</span> Understanding and applying deep psychology of selling your vision in your conversations.`;
+    }
+    return trait.bodyHtml || trait.body;
+  };
 
   const renderIcon = (iconName, props = {}) => {
     const normalizedName = iconName
@@ -72,7 +104,7 @@ const ComparisonSection = ({ data }) => {
           <div className="persona-center-hub">
             <div className="visual-glow"></div>
             <div className="vs-pill-float float-3d">VS</div>
-            <img src={data.centerImgUrl} alt="Founder Pose" className="persona-img gsap-img" />
+            <img src={centerImgSrc} alt="Founder Pose" className="persona-img gsap-img" />
             {data.floatingCenterIcons?.map((icon, idx) => (
                 <div key={idx} className={`emoji-3d ${idx === 0 ? 'pos-a' : 'pos-b'} float-3d`}>
                     {renderIcon(icon)}
@@ -90,8 +122,8 @@ const ComparisonSection = ({ data }) => {
                         <span className="status-dot good-check"><LucideIcons.Check size={12} strokeWidth={3} /></span>
                     </div>
                     <div className="trait-info">
-                        <h4>{trait.title}</h4>
-                        <p dangerouslySetInnerHTML={{ __html: trait.bodyHtml || trait.body }} />
+                        <h4>{getRightTraitTitle(trait, idx)}</h4>
+                        <p dangerouslySetInnerHTML={{ __html: getRightTraitBody(trait, idx) }} />
                     </div>
                 </div>
             ))}

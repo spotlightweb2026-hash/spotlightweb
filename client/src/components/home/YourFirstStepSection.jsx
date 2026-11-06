@@ -30,18 +30,16 @@ const YourFirstStepSection = () => {
           >
             {/* Headline Stack */}
             <div>
-              {/* Line 1: YOUR FIRST STEP */}
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black text-[#0f172a] tracking-tight leading-[1.05] uppercase">
-                YOUR FIRST STEP
+              {/* Line 1: LET'S TURN YOUR */}
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-black text-[#0f172a] tracking-tight leading-[1.05] uppercase">
+                LET'S TURN YOUR
               </h2>
 
-              {/* Line 2: Starts Here And It's (Cursive Row) */}
+              {/* Line 2: Communication (Cursive Row with Yellow Highlighter & Sparks) */}
               <div className="flex items-center flex-wrap gap-x-3 gap-y-1 my-2">
-                
-                {/* "Starts Here" in Cursive Blue with Yellow Highlighter & Dashed Underline */}
                 <div className="relative inline-block origin-bottom-left -rotate-[1deg]">
                   <span
-                    className="relative z-10 text-2xl sm:text-3xl md:text-4xl lg:text-[46px] font-bold text-[#124ce3] tracking-wide"
+                    className="relative z-10 text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-bold text-[#124ce3] tracking-wide"
                     style={{
                       fontFamily: "'Caveat', cursive",
                       background: 'linear-gradient(to top, rgba(254, 240, 138, 0.9) 0%, rgba(254, 240, 138, 0.9) 58%, transparent 58%)',
@@ -49,37 +47,29 @@ const YourFirstStepSection = () => {
                       boxDecorationBreak: 'clone',
                       WebkitBoxDecorationBreak: 'clone',
                       paddingBottom: '2px',
-                      paddingLeft: '4px',
-                      paddingRight: '4px',
+                      paddingLeft: '6px',
+                      paddingRight: '6px',
                     }}
                   >
-                    Starts Here
+                    Communication
                   </span>
                 </div>
 
-                {/* "And It's" in Cursive Dark with 3 Golden Spark Rays above */}
+                {/* 3 Golden Sparks Doodle */}
                 <div className="relative inline-block ml-1">
-                  {/* 3 Golden Sparks Doodle */}
-                  <div className="absolute -top-6 left-1/2 -translate-x-1/2 pointer-events-none select-none">
+                  <div className="pointer-events-none select-none">
                     <svg width="26" height="22" viewBox="0 0 28 24" fill="none">
                       <path d="M14 2L14 8" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
                       <path d="M4 8L9 11.5" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
                       <path d="M24 8L19 11.5" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
                     </svg>
                   </div>
-
-                  <span
-                    className="text-2xl sm:text-3xl md:text-4xl lg:text-[44px] font-bold text-[#0f172a] tracking-wide"
-                    style={{ fontFamily: "'Caveat', cursive" }}
-                  >
-                    And It's
-                  </span>
                 </div>
               </div>
 
-              {/* Line 3: FREE */}
-              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[52px] font-black text-[#0f172a] tracking-tight leading-[1.05] uppercase">
-                FREE
+              {/* Line 3: INTO STRENGTH */}
+              <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[50px] font-black text-[#0f172a] tracking-tight leading-[1.05] uppercase">
+                INTO STRENGTH
               </h2>
             </div>
 
@@ -109,7 +99,7 @@ const YourFirstStepSection = () => {
               
               {/* Main Keynote Speaker Photo */}
               <img
-                src="/assets/images/stage-speaker-keynote.jpg"
+                src="/assets/images/YOUR FIRST STEP.jpg"
                 alt="Raviesha speaking on stage to a full audience"
                 className="w-full h-full object-cover object-[center_20%] rounded-2xl lg:rounded-3xl shadow-lg lg:shadow-xl select-none"
               />

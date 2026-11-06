@@ -437,7 +437,7 @@ const StudentTestimonialsSection = () => {
               className="text-xs sm:text-sm md:text-[14.5px] font-bold tracking-wide uppercase text-white whitespace-nowrap"
               style={{ fontFamily: "'Poppins', sans-serif" }}
             >
-              SEE WHAT MY STUDENTS ARE SAYING
+              SEE WHAT MY MENTEES HAVE TO SAY
             </span>
 
             {/* Right Golden Yellow Bold Arrow */}
@@ -463,20 +463,32 @@ const StudentTestimonialsSection = () => {
           {/* Header Area with Whimsical Hand-Drawn Doodles */}
           <div className="relative mb-8 sm:mb-10">
             
-            {/* Top-Left Blue Swirl Loop Doodle */}
-            <div className="absolute -top-10 sm:-top-14 -left-4 sm:-left-8 pointer-events-none select-none">
+            {/* Top-Left Blue Swirl Loop Doodle (Animated SVG Draw + Gentle Float) */}
+            <motion.div 
+              animate={{ rotate: [-2, 3, -2], y: [-2, 2, -2] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute -top-10 sm:-top-14 -left-4 sm:-left-8 pointer-events-none select-none"
+            >
               <svg width="70" height="90" viewBox="0 0 70 90" fill="none">
-                <path
+                <motion.path
+                  initial={{ pathLength: 0, opacity: 0 }}
+                  whileInView={{ pathLength: 1, opacity: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 1.4, ease: "easeInOut" }}
                   d="M38 12C32 2 18 4 14 18C10 32 24 42 36 34C48 26 44 8 28 6C12 4 4 28 6 52C8 76 26 84 46 80C56 78 66 70 68 58"
                   stroke="#124ce3"
                   strokeWidth="2.4"
                   strokeLinecap="round"
                 />
               </svg>
-            </div>
+            </motion.div>
 
             {/* Top-Right Blue Dashed Loop Arrow */}
-            <div className="absolute -top-6 sm:-top-8 right-6 sm:right-16 md:right-32 pointer-events-none select-none hidden sm:block">
+            <motion.div 
+              animate={{ y: [0, -3, 0] }}
+              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
+              className="absolute -top-6 sm:-top-8 right-6 sm:right-16 md:right-32 pointer-events-none select-none hidden sm:block"
+            >
               <svg width="120" height="70" viewBox="0 0 120 70" fill="none">
                 <path
                   d="M4 52C22 50 42 42 44 26C46 10 32 6 24 16C16 26 24 40 44 42C64 44 86 36 106 18C110 14 114 10 118 6"
@@ -493,10 +505,14 @@ const StudentTestimonialsSection = () => {
                   strokeLinejoin="round"
                 />
               </svg>
-            </div>
+            </motion.div>
 
             {/* Top-Right Golden Hand-Drawn Heart with Sparks */}
-            <div className="absolute top-10 sm:top-8 right-4 sm:right-10 md:right-20 pointer-events-none select-none">
+            <motion.div 
+              animate={{ scale: [1, 1.08, 1], y: [0, -3, 0] }}
+              transition={{ duration: 3.5, repeat: Infinity, ease: "easeInOut" }}
+              className="absolute top-10 sm:top-8 right-4 sm:right-10 md:right-20 pointer-events-none select-none"
+            >
               <svg width="60" height="55" viewBox="0 0 60 55" fill="none">
                 <path
                   d="M30 46 C24 38, 12 28, 8 20 C4 12, 10 4, 18 6 C24 8, 28 14, 30 18 C32 14, 36 8, 42 6 C50 4, 56 12, 52 20 C48 28, 36 38, 30 46 Z"
@@ -509,25 +525,45 @@ const StudentTestimonialsSection = () => {
                 <path d="M54 10L58 7" stroke="#FFB800" strokeWidth="2" strokeLinecap="round" />
                 <path d="M56 22L60 22" stroke="#FFB800" strokeWidth="2" strokeLinecap="round" />
               </svg>
-            </div>
+            </motion.div>
 
-            {/* Main Headline */}
+            {/* Main Headline with Smooth Staggered Reveal Animation */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6 }}
+              viewport={{ once: true, margin: "-40px" }}
+              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
               className="text-left"
             >
               <div className="inline-flex items-start gap-2">
                 <h2 className="text-3xl sm:text-4xl md:text-5xl lg:text-[54px] font-black text-[#0f172a] tracking-tight leading-[1.08]">
-                  What My Students <br />
-                  Are Saying
+                  <motion.span 
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
+                    What My Mentees
+                  </motion.span>
+                  <motion.span 
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6, delay: 0.22, ease: [0.16, 1, 0.3, 1] }}
+                    className="block"
+                  >
+                    Have to Say
+                  </motion.span>
                 </h2>
-                {/* 3 Golden Sparks beside headline */}
-                <div className="pt-1.5 sm:pt-2">
+                {/* 3 Golden Sparks beside headline with gentle floating scale */}
+                <motion.div 
+                  animate={{ scale: [1, 1.25, 1], rotate: [0, 8, 0] }}
+                  transition={{ duration: 2.8, repeat: Infinity, ease: "easeInOut" }}
+                  className="pt-1.5 sm:pt-2"
+                >
                   <SparkRays color="#FFB800" />
-                </div>
+                </motion.div>
               </div>
 
               {/* Cursive Subtitle with Pastel Yellow Highlighter Strip & Dashed Underline */}

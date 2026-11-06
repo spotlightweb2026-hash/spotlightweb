@@ -6,8 +6,26 @@ import * as LucideIcons from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const CTASection = ({ data }) => {
+const CTASection = ({ data, slug }) => {
   const sectionRef = useRef(null);
+
+  const isFounders = 
+    slug === 'founders' ||
+    data?.titleHtml?.toLowerCase()?.includes('picture this') ||
+    data?.title?.toLowerCase()?.includes('picture this') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'));
+
+  const isExecutives = 
+    slug === 'executives' ||
+    data?.titleHtml?.toLowerCase()?.includes('legacy') ||
+    data?.title?.toLowerCase()?.includes('legacy') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('executive'));
+
+  const portraitSrc = isFounders
+    ? '/assets/images/foundersimg/Picture.png'
+    : isExecutives
+    ? '/assets/images/executives/Legacy.png'
+    : (data?.portraitUrl?.startsWith('assets') ? `/${data.portraitUrl}` : (data?.portraitUrl || '/assets/images/foundersimg/Picture.png'));
 
   const renderIcon = (iconName, props = {}) => {
     const normalizedName = iconName
@@ -38,7 +56,7 @@ const CTASection = ({ data }) => {
         <div className="cta-master-card gsap-cta-pop">
           
           <div className="cta-founder-wrap">
-             <img src={data.portraitUrl?.startsWith('assets') ? `/${data.portraitUrl}` : data.portraitUrl} alt="Founder Perspective" className="cta-founder-img" />
+             <img src={portraitSrc} alt="Founder Perspective" className="cta-founder-img" />
              
              <div className="cta-3d-floating-icon float-3d">
                 {renderIcon(data.icon || 'flame')}

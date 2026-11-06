@@ -2,7 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { gsap } from 'gsap';
 import * as LucideIcons from 'lucide-react';
 
-const HeroSection = ({ data }) => {
+const HeroSection = ({ data, slug }) => {
   const sectionRef = useRef(null);
   
   const renderIcon = (iconName, props = {}) => {
@@ -45,6 +45,27 @@ const HeroSection = ({ data }) => {
   // Split headline into lines if it's not already HTML
   const headlineLines = data.headlineHtml ? [data.headlineHtml] : (data.headline || "").split('\n');
 
+  const isFounders = 
+    slug === 'founders' ||
+    data.eyebrowText?.toLowerCase()?.includes('founder') ||
+    data.headlineHtml?.toLowerCase()?.includes('series a') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'));
+
+  const isExecutives = 
+    slug === 'executives' ||
+    data.eyebrowText?.toLowerCase()?.includes('executive') ||
+    data.headlineHtml?.toLowerCase()?.includes('leadership') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('executive'));
+
+  const portraitSrc = isFounders
+    ? '/assets/images/foundersimg/founder.png'
+    : isExecutives
+    ? '/assets/images/executives/executiveshero.png'
+    : (data.portraitUrl?.startsWith('assets') ? `/${data.portraitUrl}` : (data.portraitUrl || '/assets/images/foundersimg/founder.png'));
+
+  const founderBodyHtml = `You built the product. You raised the team. <span class="text-cursive">You have everything except the room.</span>`;
+  const bodyHtmlContent = isFounders ? founderBodyHtml : (data.bodyHtml || data.body);
+
   return (
     <section className="curvy-hero" id="hero" ref={sectionRef}>
       <div className="container hero-grid">
@@ -68,7 +89,7 @@ const HeroSection = ({ data }) => {
             )}
           </h1>
 
-          <p className="hero-body gsap-fade" dangerouslySetInnerHTML={{ __html: data.bodyHtml || data.body }} />
+          <p className="hero-body gsap-fade" dangerouslySetInnerHTML={{ __html: bodyHtmlContent }} />
 
           <div className="hero-actions gsap-fade">
             <a href="#apply" className="btn-primary pill">
@@ -81,7 +102,11 @@ const HeroSection = ({ data }) => {
 
         <div className="hero-visual gsap-img">
           <div className="visual-container">
-            <img src={data.portraitUrl?.startsWith('assets') ? `/${data.portraitUrl}` : data.portraitUrl} alt="Executive Portrait" className="rounded-portrait" />
+            <img 
+              src={portraitSrc} 
+              alt="Executive Portrait" 
+              className="rounded-portrait" 
+            />
             
             {data.floatingIcons?.map((icon, idx) => {
                 const posClasses = ["pos-top", "pos-bottom", "pos-right"];
