@@ -55,12 +55,10 @@ const Navbar = () => {
         </div>
         
         <div className="nav-center">
-          <Link to="/" className="nav-logo-group">
-            <div className="logo-main">
-              <span className="nav-star">✦</span>
-              <span className="logo-text">Stage & Spotlight</span>
+          <Link to="/" className="nav-logo-group" aria-label="Stage & Spotlight Home">
+            <div className="nav-logo-badge">
+              <img src="/logo.png" alt="Stage & Spotlight" className="nav-logo-img" />
             </div>
-            <div className="logo-sub">MEDIA COACHING</div>
           </Link>
         </div>
         
@@ -90,13 +88,11 @@ const Navbar = () => {
       <div className={`mobile-menu-overlay ${isMobileMenuOpen ? 'active' : ''}`}>
         <div className="mobile-menu-content">
           <div className="mobile-menu-header">
-             <div className="nav-logo-group">
-                <div className="logo-main">
-                  <span className="nav-star">✦</span>
-                  <span className="logo-text">Stage & Spotlight</span>
+             <Link to="/" className="nav-logo-group" onClick={() => setIsMobileMenuOpen(false)} aria-label="Stage & Spotlight Home">
+                <div className="nav-logo-badge nav-logo-badge--mobile">
+                  <img src="/logo.png" alt="Stage & Spotlight" className="nav-logo-img" />
                 </div>
-                <div className="logo-sub">MEDIA COACHING</div>
-              </div>
+              </Link>
               <button className="mobile-menu-close" onClick={() => setIsMobileMenuOpen(false)}>✕</button>
           </div>
 
