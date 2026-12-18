@@ -9,10 +9,21 @@ gsap.registerPlugin(ScrollTrigger);
 const PhilosophySection = ({ data, slug }) => {
   const sectionRef = useRef(null);
 
+  const isFounders =
+    slug === 'founders' ||
+    data?.titleHtml?.toLowerCase()?.includes('steve jobs') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'));
+
   const getCardBody = (card) => {
     if (
+      card.title?.toLowerCase()?.includes('origin myth') ||
+      (card.num === '01' && isFounders)
+    ) {
+      return "The moment you decided to build is the most powerful sentence in your pitch. Most founders never say it right.";
+    }
+    if (
       card.title?.toLowerCase()?.includes('visionary landing') ||
-      (card.num === '03' && (slug === 'founders' || data?.titleHtml?.toLowerCase()?.includes('steve jobs') || (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'))))
+      (card.num === '03' && isFounders)
     ) {
       return "You know exactly where you are going but the room is still not sure they believe you?";
     }

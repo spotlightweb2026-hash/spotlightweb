@@ -20,7 +20,8 @@
 
 .section-h2 {
   font-family: var(--font-display);
-  font-size: clamp(34px, 4.5vw, 52px); /* Increased size for authority */
+  font-size: clamp(34px, 4.5vw, 52px);
+  /* Increased size for authority */
   color: var(--text-dark);
   line-height: 1.1;
   letter-spacing: -0.03em;
@@ -30,8 +31,10 @@
 /* --- The Tightened 3-Column Frame --- */
 .comp-persona-grid {
   display: grid;
-  grid-template-columns: 1fr 1.1fr 1fr; /* Tightened center weight to pull text closer */
-  gap: 20px; /* Reduced gap to eliminate "scattering" */
+  grid-template-columns: 1fr 1.1fr 1fr;
+  /* Tightened center weight to pull text closer */
+  gap: 20px;
+  /* Reduced gap to eliminate "scattering" */
   align-items: center;
   max-width: 1240px;
   margin: 0 auto;
@@ -41,12 +44,18 @@
 .traits-col {
   display: flex;
   flex-direction: column;
-  gap: 45px; /* Reduced from 70px to make the list feel cohesive */
+  gap: 45px;
+  /* Reduced from 70px to make the list feel cohesive */
 }
 
 /* FIX: Alignment for the radiating effect */
-.left-traits { text-align: right; }
-.right-traits { text-align: left; }
+.left-traits {
+  text-align: right;
+}
+
+.right-traits {
+  text-align: left;
+}
 
 /* --- Trait Cards: Corrected Icon Placement --- */
 .trait-card {
@@ -57,12 +66,18 @@
 }
 
 /* Left side must be row-reverse so icons hug the center image */
-.left-traits .trait-card { flex-direction: row-reverse; } 
-.right-traits .trait-card { flex-direction: row; }
+.left-traits .trait-card {
+  flex-direction: row-reverse;
+}
+
+.right-traits .trait-card {
+  flex-direction: row;
+}
 
 .trait-info h4 {
   font-family: var(--font-display);
-  font-size: 20px; /* Increased for hierarchy */
+  font-size: 20px;
+  /* Increased for hierarchy */
   margin-bottom: 6px;
   color: var(--text-dark);
 }
@@ -77,19 +92,24 @@
 /* --- High-End Icon Visuals --- */
 .trait-visual {
   position: relative;
-  width: 64px; /* Slightly larger for better visual weight */
+  width: 64px;
+  /* Slightly larger for better visual weight */
   height: 64px;
   background: #FFF;
   border-radius: 20px;
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
   flex-shrink: 0;
-  border: 1px solid rgba(0,0,0,0.03);
+  border: 1px solid rgba(0, 0, 0, 0.03);
 }
 
-.main-icon { width: 28px; height: 28px; color: var(--color-primary); }
+.main-icon {
+  width: 28px;
+  height: 28px;
+  color: var(--color-primary);
+}
 
 .status-dot {
   position: absolute;
@@ -103,11 +123,18 @@
   justify-content: center;
   font-size: 11px;
   border: 3px solid #FFF;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
 }
 
-.bad-x { background: #FF4D4D; color: white; }
-.good-check { background: var(--color-accent); color: var(--text-dark); }
+.bad-x {
+  background: #FF4D4D;
+  color: white;
+}
+
+.good-check {
+  background: var(--color-accent);
+  color: var(--text-dark);
+}
 
 /* --- Central Persona Hub: No More Blankness --- */
 .persona-center-hub {
@@ -132,7 +159,7 @@
 .persona-img {
   width: 100%;
   max-width: 480px;
-  filter: drop-shadow(0 40px 80px rgba(0,0,0,0.18));
+  filter: drop-shadow(0 40px 80px rgba(0, 0, 0, 0.18));
   transform: perspective(1000px) rotateY(-5deg);
   transition: var(--transition-bounce);
 }
@@ -174,28 +201,80 @@
 
 /* Mobile Fix: Clean stack for mobile browsing */
 @media (max-width: 1024px) {
-  .comp-persona-grid { 
-    grid-template-columns: 1fr; 
-    gap: 60px; 
+  .comp-persona-grid {
+    grid-template-columns: 1fr;
+    gap: 60px;
     max-width: 500px;
   }
-  .trait-card { flex-direction: column !important; text-align: center; }
-  .persona-center-hub { order: -1; margin-bottom: 20px; }
-  .left-traits, .right-traits { text-align: center; }
-  .visual-glow { width: 100%; height: 100%; }
+
+  .trait-card {
+    flex-direction: column !important;
+    text-align: center;
+  }
+
+  .persona-center-hub {
+    order: -1;
+    margin-bottom: 20px;
+  }
+
+  .left-traits,
+  .right-traits {
+    text-align: center;
+  }
+
+  .visual-glow {
+    width: 100%;
+    height: 100%;
+  }
 }
 
 @media (max-width: 768px) {
-  .comparison-section { padding: 60px 0; }
-  .section-h2 { font-size: clamp(28px, 6vw, 36px); margin-bottom: 40px; }
-  .comp-persona-grid { padding: 0 10px; gap: 40px; }
-  .persona-img { width: 260px; }
-  .vs-pill-float { width: 50px; height: 50px; font-size: 14px; border-width: 4px; }
-  .trait-info h4 { font-size: 18px; }
-  .trait-info p { font-size: 14px; }
-  .trait-visual { width: 50px; height: 50px; }
-  .main-icon { width: 24px; height: 24px; }
-  .marker-annotation { font-size: 1.2em; }
+  .comparison-section {
+    padding: 60px 0;
+  }
+
+  .section-h2 {
+    font-size: clamp(28px, 6vw, 36px);
+    margin-bottom: 40px;
+  }
+
+  .comp-persona-grid {
+    padding: 0 10px;
+    gap: 40px;
+  }
+
+  .persona-img {
+    width: 260px;
+  }
+
+  .vs-pill-float {
+    width: 50px;
+    height: 50px;
+    font-size: 14px;
+    border-width: 4px;
+  }
+
+  .trait-info h4 {
+    font-size: 18px;
+  }
+
+  .trait-info p {
+    font-size: 14px;
+  }
+
+  .trait-visual {
+    width: 50px;
+    height: 50px;
+  }
+
+  .main-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .marker-annotation {
+    font-size: 1.2em;
+  }
 }
 
 /* --- Recommended Smart Chip --- */
@@ -203,7 +282,7 @@
   /* Branding: Sunflower Yellow */
   background-color: var(--color-accent) !important;
   color: var(--text-dark) !important;
-  
+
   /* Typography: Tight & Professional */
   padding: 8px 20px !important;
   font-family: var(--font-body);
@@ -211,31 +290,27 @@
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  
+
   /* Layout: Remove unnecessary gaps */
   width: fit-content;
-  margin-bottom: 12px !important; /* Tightens the space before the first trait */
+  margin-bottom: 12px !important;
+  /* Tightens the space before the first trait */
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  
-  /* 3D Depth & Interaction */
-  box-shadow: 0 8px 20px rgba(255, 195, 0, 0.35); /* Premium yellow glow */
-  z-index: 15;
-  transition: var(--transition-bounce);
-}
 
-/* Hover Effect: Visual Feedback */
-.recommended-tag:hover {
-  transform: translateY(-5px) scale(1.05);
-  box-shadow: 0 12px 25px rgba(255, 195, 0, 0.45);
+  /* 3D Depth */
+  box-shadow: 0 8px 20px rgba(255, 195, 0, 0.35);
+  /* Premium yellow glow */
+  z-index: 15;
 }
 
 /* Ensure the right column aligns the tag correctly */
 .right-traits {
   display: flex;
   flex-direction: column;
-  align-items: flex-start; /* Aligns the chip and content to the left of the column */
+  align-items: flex-start;
+  /* Aligns the chip and content to the left of the column */
 }
 
 /* =========================================
@@ -245,26 +320,30 @@
 /* Base style for the 3D Accent Icons */
 .emoji-3d {
   position: absolute;
-  color: var(--color-accent) !important; /* Forces Sunflower Yellow consistency */
-  font-size: 28px; /* Balanced size for high-end look */
+  color: var(--color-accent) !important;
+  /* Forces Sunflower Yellow consistency */
+  font-size: 28px;
+  /* Balanced size for high-end look */
   z-index: 10;
-  
+
   /* Modern Glow Effect to fill "blankness" */
   filter: drop-shadow(0 0 12px rgba(255, 195, 0, 0.45));
   opacity: 0.9;
-  
+
   /* Ensure existing GSAP or hover animations don't conflict */
-  pointer-events: none; 
+  pointer-events: none;
 }
 
 /* Specific Positions for the Comparison Section Map */
 .pos-a {
-  top: 15%; /* Anchored to top-right of the visual container */
+  top: 15%;
+  /* Anchored to top-right of the visual container */
   right: -25px;
 }
 
 .pos-b {
-  bottom: 25%; /* Anchored to bottom-left of the visual container */
+  bottom: 25%;
+  /* Anchored to bottom-left of the visual container */
   left: -35px;
 }
 

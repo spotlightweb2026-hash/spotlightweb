@@ -131,7 +131,7 @@ const seedServices = async (req, res) => {
         titleHtml: `What do <span class="text-highlight">Steve Jobs</span> and <br/> <span class="text-highlight">Sara Blakely</span> have in common?`,
         introText: `They didn't just sell products; they sold a future that felt inevitable. We study the architecture of the greatest founder pitches in history — not to mimic their style, but to extract their <span class="text-cursive">Persuasion DNA.</span>`,
         cards: [
-          { num: '01', icon: 'hexagon', title: 'The Origin Myth', body: `Turning your "Why" into a competitive advantage. The moment your company was made inevitable — before the first line of code.`, tag: 'Narrative Architecture' },
+          { num: '01', icon: 'hexagon', title: 'The Origin Myth', body: `The moment you decided to build is the most powerful sentence in your pitch. Most founders never say it right.`, tag: 'Narrative Architecture' },
           { num: '02', icon: 'layers', title: 'The Data Story Bridge', body: 'Making cold numbers feel like a warm invitation to growth. Every metric becomes confirmation of a thesis they already half-believe.', tag: 'Evidence Choreography' },
           { num: '03', icon: 'triangle', title: 'The Visionary Landing', body: `You know exactly where you are going but the room is still not sure they believe you?`, tag: 'Decision Architecture' },
         ],
@@ -147,13 +147,13 @@ const seedServices = async (req, res) => {
         ],
         banner: {
           icon: 'users-2',
-          title: 'The Anti-Group Promise — Max 10 Founders Per Cohort',
-          body: `We don't have time to be on a call with 10 other people. We only onboard 10 founders & under so we can accommodate different timezones and timelines.`,
+          title: 'The Anti group Promise',
+          body: `Raviesha works with one person at a time. Every session, every strategy, and every breakthrough is built entirely around you your voice, your goals, your high-stakes rooms.`,
         },
       },
     
       authority: {
-        eyebrowText: 'Why Train With Us',
+        eyebrowText: 'What makes our coaching one of a kind',
         eyebrowIcon: 'award',
         quoteHtml: `"Because Capital Follows <span class="text-cursive accent-glow">Conviction.</span>"`,
         accentText: 'Conviction.',
@@ -161,7 +161,7 @@ const seedServices = async (req, res) => {
         items: [
           { title: 'Executive-Specific Expertise', body: `I don't coach presenters. I coach <span class="text-white-bold">leaders.</span> I understand the nuances of fundraising, board management, and internal buy-in.` },
           { title: 'ROI-Driven Feedback', body: `Every session is geared toward a specific outcome: a closed round, a signed partner, or a mobilized team.` },
-          { title: 'Discreet & Elite', body: `Private coaching for founders who need to sharpen their edge. Max 10 founders per quarter.` },
+          { title: 'Elite and personalised', body: `Private coaching for founders who need to sharpen their edge. Max 10 founders per quarter.` },
         ],
       },
     
@@ -171,7 +171,7 @@ const seedServices = async (req, res) => {
         titleHtml: `"Picture This <span class="text-highlight">Moment.</span>"`,
         body: `The lead investor leans back and asks the "impossible" question. While other founders would stammer, you smile — because we've rehearsed this exact pivot 20 times.`,
         subHeading: `You don't just answer. You lead.`,
-        btnText: 'Apply Now — Confidential',
+        btnText: 'Apply now 1:1 Elite coaching',
       },
     };
 

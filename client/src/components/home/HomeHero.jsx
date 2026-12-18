@@ -104,7 +104,7 @@ const HomeHero = () => {
         <div className="w-full grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-10 xl:gap-14 items-center">
           
           {/* Left Column: Heading, Subtitle, Tagline & CTA */}
-          <div className="flex flex-col items-start text-left">
+          <div className="order-2 lg:order-1 flex flex-col items-start text-left">
             
             {/* Top Eyebrow Badge */}
             <motion.div 
@@ -279,7 +279,7 @@ const HomeHero = () => {
             initial={{ opacity: 0, y: 25, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            className="w-full flex items-center justify-center lg:justify-end"
+            className="order-1 lg:order-2 w-full flex items-center justify-center lg:justify-end"
           >
             <div className="relative w-full max-w-[600px] lg:max-w-[560px] xl:max-w-[600px]">
               

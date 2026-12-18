@@ -6,8 +6,29 @@ import * as LucideIcons from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const AuthoritySection = ({ data }) => {
+const AuthoritySection = ({ data, slug }) => {
   const sectionRef = useRef(null);
+
+  const isFounders =
+    slug === 'founders' ||
+    data?.quoteHtml?.toLowerCase()?.includes('capital follows') ||
+    data?.quote?.toLowerCase()?.includes('capital follows') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'));
+
+  const eyebrowText =
+    isFounders || !data?.eyebrowText || /why\s+train\s+with\s+us/i.test(data.eyebrowText)
+      ? 'What makes our coaching one of a kind'
+      : data.eyebrowText;
+
+  const getItemTitle = (item) => {
+    if (isFounders && item.title?.toLowerCase()?.includes('discreet')) {
+      return 'Elite and personalised';
+    }
+    if (item.title?.trim()?.toLowerCase() === 'proven results') {
+      return 'Board room ready';
+    }
+    return item.title;
+  };
 
   const renderIcon = (iconName, props = {}) => {
     const normalizedName = iconName
@@ -44,7 +65,7 @@ const AuthoritySection = ({ data }) => {
         <div className="auth-left gsap-auth-left">
           <div className="auth-eyebrow glass-pill">
             {renderIcon(data.eyebrowIcon || 'award', { className: "eyebrow-icon" })}
-            <span>{data.eyebrowText || "Why Train With Us"}</span>
+            <span>{eyebrowText}</span>
           </div>
           
           <h2 className="auth-quote" dangerouslySetInnerHTML={{ __html: data.quoteHtml || data.quote }} />
@@ -62,7 +83,7 @@ const AuthoritySection = ({ data }) => {
                 {idx < data.items.length - 1 && <div className="path-line"></div>}
               </div>
               <div className="check-content">
-                <h3 className="check-h3">{item.title}</h3>
+                <h3 className="check-h3">{getItemTitle(item)}</h3>
                 <p className="check-body" dangerouslySetInnerHTML={{ __html: item.body }} />
               </div>
             </div>

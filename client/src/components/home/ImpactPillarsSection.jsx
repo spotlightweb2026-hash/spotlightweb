@@ -126,9 +126,9 @@ const ImpactPillarsSection = () => {
                     <h3 className="text-2xl sm:text-[1.75rem] font-black text-[#111827] tracking-tight leading-none">
                       {card.title}
                     </h3>
-                    {/* Subtle Yellow Underline Curve */}
-                    <svg className="absolute -bottom-1.5 left-0 w-full h-2 overflow-visible pointer-events-none" viewBox="0 0 100 6" fill="none">
-                      <path d="M0 3 C 30 1, 70 5, 100 3" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
+                    {/* Subtle Yellow Underline Curve (angled upward left-to-right) */}
+                    <svg className="absolute -bottom-2.5 left-0 w-full h-2 overflow-visible pointer-events-none" viewBox="0 0 100 6" fill="none">
+                      <path d="M0 5.5 C 35 4, 70 2, 100 0.5" stroke="#FFB800" strokeWidth="2.5" strokeLinecap="round" />
                     </svg>
                   </div>
                 </div>

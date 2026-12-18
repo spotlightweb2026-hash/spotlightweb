@@ -13,7 +13,7 @@ const Footer = () => {
             <div className="footer-eyebrow pill">
               <Mic size={18} /> The Final Word
             </div>
-            <h2 className="footer-h2">Don't leave your <br />exit to chance.</h2>
+            <h2 className="footer-h2">The version of you that owns every room starts here.</h2>
             
             <a href="mailto:hello@stageandspotlight.com" className="huge-mail-link">
               hello@stageandspotlight.com

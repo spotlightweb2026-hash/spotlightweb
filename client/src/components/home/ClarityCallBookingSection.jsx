@@ -135,8 +135,7 @@ const ClarityCallBookingSection = () => {
               {/* Form Heading */}
               <div className="mb-6">
                 <h3 className="text-2xl sm:text-3xl lg:text-[32px] font-black uppercase tracking-tight text-white leading-tight">
-                  BOOK YOUR <br />
-                  FREE CLARITY CALL
+                  Book with us for the program that transform you
                 </h3>
                 {/* Yellow curved stroke under title */}
                 <div className="w-24 h-1.5 bg-[#FFB800] rounded-full mt-2" />

@@ -315,7 +315,7 @@ const ThisIsForYouSection = () => {
           >
             <div className="relative w-full max-w-[440px] sm:max-w-[480px] lg:max-w-[520px] flex justify-center lg:justify-end items-end">
               <img 
-                src="/assets/images/this-is-for-you-hero.png" 
+                src="/assets/images/Untitled Design.png" 
                 alt="Raviesha Agarwal - This Is For You If" 
                 className="w-full h-auto max-h-[660px] sm:max-h-[720px] lg:max-h-[780px] object-contain object-bottom select-none block drop-shadow-xl"
               />
@@ -453,7 +453,7 @@ const ThisIsForYouSection = () => {
                   <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
                 </svg>
               </span>
-              <span>JOIN RAVIESHA’S CLARITYCALL</span>
+              <span>CONNECT WITH US FOR A COACHING PROGRAM</span>
               <span className="text-[#FFB800] text-lg sm:text-xl font-black transition-transform duration-300 group-hover:translate-x-1.5">
                 ➔
               </span>

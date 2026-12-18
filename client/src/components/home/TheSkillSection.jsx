@@ -55,14 +55,14 @@ const TheSkillSection = () => {
                     />
                   ))}
                 </div>
-                {/* 2. Speaker GIF Video - Full height inside blue card */}
-                <div className="absolute inset-0 flex items-end justify-center pointer-events-none z-10">
+                {/* 2. Speaker GIF Video - Full width & height inside rounded card */}
+                <div className="absolute inset-0 pointer-events-none z-10">
                   <motion.div 
                     initial={{ opacity: 0, y: 15 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.85, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
-                    className="w-auto h-full flex items-end justify-center"
+                    className="w-full h-full"
                   >
                     <video 
                       autoPlay
@@ -70,8 +70,7 @@ const TheSkillSection = () => {
                       muted
                       playsInline
                       preload="auto"
-                      className="h-full w-auto object-contain object-bottom pointer-events-none"
-                      style={{ mixBlendMode: 'multiply' }}
+                      className="w-full h-full object-cover object-[50%_28%] pointer-events-none"
                     >
                       <source src="/assets/video/skil.mp4" type="video/mp4" />
                       <source src="/assets/images/video/skil.mp4" type="video/mp4" />

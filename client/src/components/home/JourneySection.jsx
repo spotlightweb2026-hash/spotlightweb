@@ -241,7 +241,7 @@ const JourneySection = () => {
                     className="text-[#124ce3] font-bold inline-block text-2xl"
                     style={{ fontFamily: "'Caveat', cursive" }}
                   >
-                    School Director
+                    Educationalist
                   </span>
                 </h3>
                 <p className="text-slate-600 text-xs sm:text-[13px] leading-relaxed mt-2 font-normal">

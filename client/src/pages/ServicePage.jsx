@@ -50,8 +50,8 @@ const ServicePage = () => {
             <HeroSection data={service.hero} slug={slug} />
             <ComparisonSection data={service.comparison} slug={slug} />
             <PhilosophySection data={service.philosophy} slug={slug} />
-            <PainPointsSection data={service.painPoints} />
-            <AuthoritySection data={service.authority} />
+            <PainPointsSection data={service.painPoints} slug={slug} />
+            <AuthoritySection data={service.authority} slug={slug} />
             <CTASection data={service.cta} slug={slug} />
             
             <Footer />

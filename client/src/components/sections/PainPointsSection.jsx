@@ -6,8 +6,35 @@ import * as LucideIcons from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const PainPointsSection = ({ data }) => {
+const PainPointsSection = ({ data, slug }) => {
   const sectionRef = useRef(null);
+
+  const isFounders =
+    slug === 'founders' ||
+    data?.banner?.title?.toLowerCase()?.includes('anti-group promise') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('founder'));
+
+  const isExecutives =
+    slug === 'executives' ||
+    data?.banner?.title?.toLowerCase()?.includes('corporate-speak') ||
+    (typeof window !== 'undefined' && window.location.pathname.toLowerCase().includes('executive'));
+
+  const bannerTitle = isFounders
+    ? 'The Anti group Promise'
+    : isExecutives
+      ? 'Diagnose. Ditch the corporate lingo and deliver your message with clarity, creativity and confidence.'
+      : data?.banner?.title;
+
+  const bannerBody = isFounders
+    ? 'Raviesha works with one person at a time. Every session, every strategy, and every breakthrough is built entirely around you your voice, your goals, your high-stakes rooms.'
+    : isExecutives
+      ? 'A vision the room cannot feel will never move them.'
+      : data?.banner?.body;
+
+  const formatCardBody = (body) =>
+    typeof body === 'string'
+      ? body.replace(/(=\s*)(?!bland\s+)word\s+soup/gi, '$1bland word soup')
+      : body;
 
   const renderIcon = (iconName, props = {}) => {
     const normalizedName = iconName
@@ -55,7 +82,7 @@ const PainPointsSection = ({ data }) => {
                 </div>
               </div>
               <h3 className="pain-h3">{card.title}</h3>
-              <p className="pain-body" dangerouslySetInnerHTML={{ __html: card.body }} />
+              <p className="pain-body" dangerouslySetInnerHTML={{ __html: formatCardBody(card.body) }} />
             </div>
           ))}
         </div>
@@ -67,8 +94,8 @@ const PainPointsSection = ({ data }) => {
                 {renderIcon(data.banner.icon)}
               </div>
               <div className="banner-content">
-                <h4 className="banner-h4">{data.banner.title}</h4>
-                <p className="banner-body">{data.banner.body}</p>
+                <h4 className="banner-h4">{bannerTitle}</h4>
+                <p className="banner-body">{bannerBody}</p>
               </div>
             </div>
           </div>

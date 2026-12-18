@@ -6,7 +6,7 @@ const YourFirstStepSection = () => {
     <section className="bg-white relative overflow-hidden pt-2 sm:pt-4 pb-3 sm:pb-4 lg:pb-4">
       
       {/* Top-Right Decorative Blue Arc Line */}
-      <div className="absolute top-0 right-12 sm:right-24 w-32 sm:w-48 h-20 pointer-events-none select-none z-30 opacity-70">
+      <div className="hidden md:block absolute top-0 right-12 sm:right-24 w-32 sm:w-48 h-20 pointer-events-none select-none z-30 opacity-70">
         <svg viewBox="0 0 160 80" fill="none" className="w-full h-full">
           <path
             d="M 10 0 C 40 40, 100 50, 160 20"

@@ -138,10 +138,16 @@
   box-shadow: 0 10px 25px rgba(0,0,0,0.1);
 }
 
+.banner-content {
+  flex: 1;
+  min-width: 0;
+}
+
 .banner-h4 {
   font-family: var(--font-display);
   font-size: 24px;
-  color:white;
+  line-height: 1.35;
+  color: white;
   margin-bottom: 10px;
   letter-spacing: -0.01em;
   font-weight: 700;
@@ -168,4 +174,13 @@
   .pain-h3 { font-size: 18px; }
   .anti-group-banner { padding: 30px 20px; }
   .banner-h4 { font-size: 20px; }
+  .banner-body { font-size: 16px; }
+}
+
+@media (max-width: 480px) {
+  .anti-group-banner { padding: 26px 18px; border-radius: 24px; }
+  .banner-inner { gap: 20px; }
+  .banner-icon-box { width: 64px; height: 64px; border-radius: 18px; }
+  .banner-h4 { font-size: 18px; }
+  .banner-body { font-size: 15px; }
 }

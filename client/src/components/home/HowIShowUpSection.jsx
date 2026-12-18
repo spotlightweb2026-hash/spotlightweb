@@ -33,8 +33,38 @@ const HowIShowUpSection = () => {
     <section className="pt-5 sm:pt-5 lg:pt-6 pb-16 sm:pb-20 lg:pb-24 bg-white relative overflow-hidden">
       
       {/* ================= BACKGROUND DECORATIVE ELEMENTS ================= */}
+      {/* Mobile-only Dot Matrix (keeps dots visible without the swirl cutting the heading) */}
+      <div className="md:hidden absolute top-2 left-4 pointer-events-none z-0">
+        <svg
+          width="140"
+          height="24"
+          viewBox="0 0 140 24"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="w-[130px] h-auto select-none"
+          aria-hidden="true"
+        >
+          <g opacity="0.35" fill="#124ce3">
+            <circle cx="10" cy="8" r="1.8" />
+            <circle cx="22" cy="8" r="1.8" />
+            <circle cx="34" cy="8" r="1.8" />
+            <circle cx="46" cy="8" r="1.8" />
+            <circle cx="58" cy="8" r="1.8" />
+            <circle cx="70" cy="8" r="1.8" />
+            <circle cx="82" cy="8" r="1.8" />
+            <circle cx="10" cy="18" r="1.8" />
+            <circle cx="22" cy="18" r="1.8" />
+            <circle cx="34" cy="18" r="1.8" />
+            <circle cx="46" cy="18" r="1.8" />
+            <circle cx="58" cy="18" r="1.8" />
+            <circle cx="70" cy="18" r="1.8" />
+            <circle cx="82" cy="18" r="1.8" />
+          </g>
+        </svg>
+      </div>
+
       {/* Top-Left Smooth Blue Swirl Loop with Dot Matrix (matching reference Image 2) */}
-      <div className="absolute top-2 left-4 sm:left-8 lg:left-14 pointer-events-none z-0">
+      <div className="hidden md:block absolute top-2 left-4 sm:left-8 lg:left-14 pointer-events-none z-0">
         <img 
           src="/assets/images/swirl-loop.svg" 
           alt="" 
@@ -43,7 +73,7 @@ const HowIShowUpSection = () => {
       </div>
 
       {/* Top-Right Dotted Blue Loop Arrow (matching reference Image 3) */}
-      <div className="absolute top-2 right-4 sm:right-8 lg:right-14 pointer-events-none z-0">
+      <div className="hidden md:block absolute top-2 right-4 sm:right-8 lg:right-14 pointer-events-none z-0">
         <img 
           src="/assets/images/dotted-loop-arrow.svg" 
           alt="" 

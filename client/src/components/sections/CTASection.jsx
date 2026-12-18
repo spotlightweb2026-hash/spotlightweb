@@ -49,6 +49,11 @@ const CTASection = ({ data, slug }) => {
 
   if (!data) return null;
 
+  const ctaBtnText =
+    isFounders || isExecutives || /apply\s*now.*confidential/i.test(data?.btnText || '')
+      ? 'Apply now 1:1 Elite coaching'
+      : data?.btnText;
+
   return (
     <section className="cta-section" id="apply" ref={sectionRef}>
       <div className="container">
@@ -77,7 +82,7 @@ const CTASection = ({ data, slug }) => {
               
               <div className="cta-button-group">
                 <a href="#application-form" className="btn-yellow-3d">
-                  {data.btnText} <LucideIcons.ArrowRight size={20} />
+                  {ctaBtnText} <LucideIcons.ArrowRight size={20} />
                 </a>
                 <p className="cta-microcopy">
                   <LucideIcons.ShieldCheck size={14} /> 100% Confidential · Response in 48h

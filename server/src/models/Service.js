@@ -70,7 +70,7 @@ const ServiceSchema = new mongoose.Schema({
   },
 
   authority: {
-    eyebrowText: { type: String, default: 'Why Train With Us' },
+    eyebrowText: { type: String, default: 'What makes our coaching one of a kind' },
     eyebrowIcon: { type: String, default: 'award' },
     quoteHtml: { type: String, default: '' },
     accentText: { type: String, default: '' },
