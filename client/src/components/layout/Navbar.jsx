@@ -57,7 +57,7 @@ const Navbar = () => {
         <div className="nav-center">
           <Link to="/" className="nav-logo-group" aria-label="Stage & Spotlight Home">
             <div className="nav-logo-badge">
-              <img src="/logo.png" alt="Stage & Spotlight" className="nav-logo-img" />
+              <img src="/ST%20Ge.png" alt="Stage & Spotlight" className="nav-logo-img" />
             </div>
           </Link>
         </div>
@@ -90,7 +90,7 @@ const Navbar = () => {
           <div className="mobile-menu-header">
              <Link to="/" className="nav-logo-group" onClick={() => setIsMobileMenuOpen(false)} aria-label="Stage & Spotlight Home">
                 <div className="nav-logo-badge nav-logo-badge--mobile">
-                  <img src="/logo.png" alt="Stage & Spotlight" className="nav-logo-img" />
+                  <img src="/ST%20Ge.png" alt="Stage & Spotlight" className="nav-logo-img" />
                 </div>
               </Link>
               <button className="mobile-menu-close" onClick={() => setIsMobileMenuOpen(false)}>✕</button>

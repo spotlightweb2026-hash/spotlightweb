@@ -424,9 +424,9 @@ const JourneySection = () => {
             {/* Right: TEDx Image with Yellow Handwriting Callout */}
             <div className="relative min-h-[220px] sm:min-h-[280px] overflow-hidden order-1 sm:order-2">
               <img 
-                src="/assets/images/The Journey/The stage.jpg" 
+                src="/assets/images/Show Up/Proven.png" 
                 alt="Phase 06 - The Stage TEDx" 
-                className="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-500"
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
               />
               {/* Dark Gradient Overlay for clean text legibility */}
               <div className="absolute inset-0 bg-gradient-to-t sm:bg-gradient-to-r from-[#050A18] via-transparent to-transparent opacity-60 pointer-events-none" />

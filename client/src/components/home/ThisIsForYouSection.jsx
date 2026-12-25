@@ -161,55 +161,62 @@ const ThisIsForYouSection = () => {
 
   return (
     <section className="pt-4 sm:pt-6 lg:pt-5 pb-12 sm:pb-16 lg:pb-20 bg-white relative overflow-hidden">
-      
+
       {/* ================= BACKGROUND ACCENTS ================= */}
-      {/* Top-Left Flight Path / Shooting Star Curve */}
-      <div className="absolute top-2 left-6 sm:left-14 pointer-events-none z-0">
-        <svg width="100" height="90" viewBox="0 0 100 90" fill="none">
-          <path 
-            d="M 6 85 C 28 55, 34 38, 70 20" 
-            stroke="#124ce3" 
-            strokeWidth="2.2" 
-            strokeDasharray="4 4" 
-            strokeLinecap="round" 
+      {/* Top-Left Flight Path / Curved Dashed Arrow */}
+      <div className="absolute top-2 left-3 sm:left-14 pointer-events-none z-0">
+        <svg className="w-16 sm:w-[100px] h-auto" viewBox="0 0 100 90" fill="none">
+          <path
+            d="M 8 80 C 24 54, 42 36, 73 21"
+            stroke="#124ce3"
+            strokeWidth="2.4"
+            strokeDasharray="5 5"
+            strokeLinecap="round"
           />
-          {/* Star / Arrow Tip */}
-          <polygon points="72,14 78,22 84,18 78,28 72,14" fill="#124ce3" />
+          {/* Clean Up-Right Arrowhead aligned with curve */}
+          <path
+            d="M 62 17 L 75 20 L 68 31"
+            stroke="#124ce3"
+            strokeWidth="2.4"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
         </svg>
       </div>
 
-      {/* Top-Right Yellow Squiggle Wave */}
-      <div className="absolute top-4 right-8 sm:right-16 pointer-events-none z-0">
-        <svg width="120" height="44" viewBox="0 0 110 40" fill="none">
-          <path 
-            d="M 5 28 C 20 8, 30 38, 45 18 C 60 4, 70 32, 85 14 C 95 6, 102 24, 108 18" 
-            stroke="#FFB800" 
-            strokeWidth="2.8" 
-            strokeLinecap="round" 
+      {/* Top-Right Straight Yellow Accent Line (bottom-left to top-right) */}
+      <motion.div
+        animate={{ y: [4, -4, 4] }}
+        transition={{ duration: 3.5, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-3 right-3 sm:right-14 pointer-events-none z-0"
+      >
+        <svg className="w-20 sm:w-[115px] h-auto" viewBox="0 0 110 70" fill="none">
+          <line
+            x1="10"
+            y1="60"
+            x2="100"
+            y2="12"
+            stroke="#FFB800"
+            strokeWidth="3"
+            strokeLinecap="round"
           />
         </svg>
-      </div>
+      </motion.div>
 
 
       {/* ================= MAIN CONTAINER ================= */}
       <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
+
         {/* ================= TOP BRANDING HEADER ================= */}
         <div className="text-center mb-3 sm:mb-5">
-          {/* Author Name with Top Sparks */}
-          <div className="inline-flex items-center gap-2 relative">
-            <span 
-              className="text-[#124ce3] font-bold text-3xl sm:text-4xl md:text-[44px] tracking-wide"
+          {/* Author Name */}
+          <div className="inline-block relative">
+            <span
+              className="text-[#124ce3] font-bold text-3xl sm:text-4xl md:text-[44px] tracking-wide leading-none block"
               style={{ fontFamily: "'Caveat', cursive" }}
             >
               - Raviesha Agarwal
             </span>
-            {/* 3 Golden Sparks */}
-            <svg width="42" height="42" viewBox="0 0 34 34" fill="none" className="-mt-4 pointer-events-none">
-              <line x1="8" y1="20" x2="2" y2="10" stroke="#FFB800" strokeWidth="3.2" strokeLinecap="round" />
-              <line x1="18" y1="16" x2="22" y2="4" stroke="#FFB800" strokeWidth="3.4" strokeLinecap="round" />
-              <line x1="22" y1="22" x2="32" y2="20" stroke="#FFB800" strokeWidth="3.2" strokeLinecap="round" />
-            </svg>
           </div>
 
           {/* Subtitle */}
@@ -225,10 +232,10 @@ const ThisIsForYouSection = () => {
 
         {/* ================= MAIN GRID: 10 POINTS + CUTOUT HERO ================= */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-start">
-          
+
           {/* ================= LEFT COLUMN: Headline & 10 Points Checklist ================= */}
           <div className="lg:col-span-7 flex flex-col">
-            
+
             {/* Section Headline */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
@@ -248,16 +255,16 @@ const ThisIsForYouSection = () => {
                 <span className="relative inline-block text-[#124ce3]">
                   Is For You If...
                   {/* Yellow Underline Curve under 'Is For You' */}
-                  <svg 
-                    className="absolute -bottom-2.5 left-0 w-[90%] h-3.5 overflow-visible pointer-events-none" 
-                    viewBox="0 0 160 8" 
+                  <svg
+                    className="absolute -bottom-2.5 left-0 w-[90%] h-3.5 overflow-visible pointer-events-none"
+                    viewBox="0 0 160 8"
                     fill="none"
                   >
-                    <path 
-                      d="M2 5C45 2, 105 6, 158 4" 
-                      stroke="#FFB800" 
-                      strokeWidth="3.5" 
-                      strokeLinecap="round" 
+                    <path
+                      d="M2 5C45 2, 105 6, 158 4"
+                      stroke="#FFB800"
+                      strokeWidth="3.5"
+                      strokeLinecap="round"
                     />
                   </svg>
                 </span>
@@ -281,10 +288,10 @@ const ThisIsForYouSection = () => {
                     {point.renderIcon ? (
                       point.renderIcon()
                     ) : (
-                      <img 
-                        src={point.icon} 
-                        alt="" 
-                        className="w-full h-full object-contain select-none block" 
+                      <img
+                        src={point.icon}
+                        alt=""
+                        className="w-full h-full object-contain select-none block"
                       />
                     )}
                   </div>
@@ -306,7 +313,7 @@ const ThisIsForYouSection = () => {
 
 
           {/* ================= RIGHT COLUMN: Full Cutout Hero Graphic ================= */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, scale: 0.95 }}
             whileInView={{ opacity: 1, scale: 1 }}
             viewport={{ once: true }}
@@ -314,9 +321,9 @@ const ThisIsForYouSection = () => {
             className="lg:col-span-5 relative flex justify-center lg:justify-end items-end sticky top-24"
           >
             <div className="relative w-full max-w-[440px] sm:max-w-[480px] lg:max-w-[520px] flex justify-center lg:justify-end items-end">
-              <img 
-                src="/assets/images/Untitled Design.png" 
-                alt="Raviesha Agarwal - This Is For You If" 
+              <img
+                src="/assets/images/Untitled Design.png"
+                alt="Raviesha Agarwal - This Is For You If"
                 className="w-full h-auto max-h-[660px] sm:max-h-[720px] lg:max-h-[780px] object-contain object-bottom select-none block drop-shadow-xl"
               />
             </div>
@@ -326,7 +333,7 @@ const ThisIsForYouSection = () => {
 
 
         {/* ================= CLOSING CLARITY CALL BANNER CARD ================= */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -339,24 +346,24 @@ const ThisIsForYouSection = () => {
             <div className="absolute -top-7 -left-3 sm:-top-9 sm:-left-6 w-16 h-16 sm:w-20 sm:h-20 select-none">
               <svg viewBox="0 0 80 80" className="w-full h-full filter drop-shadow-md">
                 {/* Dashed outer ring */}
-                <circle 
-                  cx="40" 
-                  cy="40" 
-                  r="36" 
-                  fill="none" 
-                  stroke="#124ce3" 
-                  strokeWidth="1.8" 
-                  strokeDasharray="4 4" 
-                  opacity="0.5" 
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="36"
+                  fill="none"
+                  stroke="#124ce3"
+                  strokeWidth="1.8"
+                  strokeDasharray="4 4"
+                  opacity="0.5"
                 />
                 {/* Glowing warm yellow circle */}
-                <circle 
-                  cx="40" 
-                  cy="40" 
-                  r="29" 
-                  fill="url(#yellowGlowGrad)" 
-                  stroke="#F59E0B" 
-                  strokeWidth="1.2" 
+                <circle
+                  cx="40"
+                  cy="40"
+                  r="29"
+                  fill="url(#yellowGlowGrad)"
+                  stroke="#F59E0B"
+                  strokeWidth="1.2"
                 />
                 <defs>
                   <radialGradient id="yellowGlowGrad" cx="40%" cy="35%" r="60%">
@@ -388,7 +395,7 @@ const ThisIsForYouSection = () => {
             {/* Cursive Quote with Yellow Underline Curve */}
             <div className="mt-2 sm:mt-3 flex items-center justify-center gap-1.5 sm:gap-2 select-none flex-wrap">
               <span className="text-[#FFB800] font-serif font-black text-3xl sm:text-4xl md:text-5xl leading-none">“</span>
-              <span 
+              <span
                 className="text-[#124ce3] font-bold text-3xl sm:text-4xl md:text-[46px] relative inline-block px-1"
                 style={{ fontFamily: "'Caveat', cursive" }}
               >
@@ -442,15 +449,15 @@ const ThisIsForYouSection = () => {
             </motion.div>
 
             {/* Pill Button */}
-            <a 
+            <a
               href="#claritycall"
               className="inline-flex items-center gap-3 sm:gap-4 bg-[#124ce3] hover:bg-[#0d3fc4] text-white font-black tracking-wider text-sm sm:text-base md:text-[17px] px-7 sm:px-10 py-2 sm:py-2.5 rounded-full shadow-[0_14px_30px_rgba(18,76,227,0.38)] transition-all duration-300 hover:scale-[1.03] active:scale-[0.98] group"
             >
               {/* White circle with microphone */}
               <span className="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-white text-[#124ce3] flex items-center justify-center shadow-sm shrink-0">
                 <svg className="w-4 h-4 sm:w-5 sm:h-5 fill-current" viewBox="0 0 24 24">
-                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z"/>
-                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z"/>
+                  <path d="M12 14c1.66 0 3-1.34 3-3V5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3z" />
+                  <path d="M17 11c0 2.76-2.24 5-5 5s-5-2.24-5-5H5c0 3.53 2.61 6.43 6 6.92V21h2v-3.08c3.39-.49 6-3.39 6-6.92h-2z" />
                 </svg>
               </span>
               <span>CONNECT WITH US FOR A COACHING PROGRAM</span>

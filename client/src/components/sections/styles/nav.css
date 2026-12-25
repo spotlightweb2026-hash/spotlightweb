@@ -89,38 +89,37 @@
 }
 
 .nav-logo-badge {
-  background-color: #FFFFFF;
-  border-radius: 999px;
-  height: 56px;
-  padding: 4px 16px;
+  background: transparent;
+  width: 110px;
+  height: 50px;
   flex-shrink: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  box-shadow: 0 4px 16px rgba(0, 18, 66, 0.24), inset 0 0 0 1px rgba(18, 76, 227, 0.08);
-  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .nav-logo-group:hover .nav-logo-badge {
   transform: scale(1.04);
-  box-shadow: 0 6px 20px rgba(0, 18, 66, 0.3), inset 0 0 0 1px rgba(18, 76, 227, 0.12);
 }
 
 .nav-logo-img {
   height: 100%;
   width: auto;
-  max-width: 100%;
+  max-width: none;
   display: block;
   object-fit: contain;
-  filter: contrast(1.38) saturate(1.35) drop-shadow(0 1px 1px rgba(18, 76, 227, 0.12));
+  transform: scale(1.9);
+  transform-origin: 51.4% 48.9%;
+  filter: drop-shadow(0 1px 4px rgba(0, 0, 0, 0.25));
   pointer-events: none;
   user-select: none;
 }
 
 .nav-logo-badge--mobile {
-  height: 62px;
-  padding: 4px 18px;
+  width: 124px;
+  height: 56px;
 }
 
 .logo-main {
@@ -384,13 +383,13 @@
   }
 
   .nav-logo-badge {
-    height: 52px;
-    padding: 4px 14px;
+    width: 102px;
+    height: 46px;
   }
 
   .nav-logo-badge--mobile {
-    height: 58px;
-    padding: 4px 16px;
+    width: 118px;
+    height: 52px;
   }
 
   .logo-text { font-size: 16px; }
@@ -399,8 +398,8 @@
 
 @media (max-width: 480px) {
   .pill-nav { width: 92%; padding: 0 16px; }
-  .nav-logo-badge { height: 48px; padding: 4px 12px; }
-  .nav-logo-badge--mobile { height: 54px; padding: 4px 14px; }
+  .nav-logo-badge { width: 96px; height: 42px; }
+  .nav-logo-badge--mobile { width: 110px; height: 48px; }
   .mobile-menu-overlay { left: 16px; right: 16px; top: 16px; bottom: 16px; }
   .mobile-menu-content { padding: 24px; }
   .mobile-nav-link { font-size: 18px; }
